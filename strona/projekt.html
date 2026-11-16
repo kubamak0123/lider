@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Forma — Salon fryzjerski</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5f0;color:#24342c;font-family:Arial,sans-serif}
+header{background:#173c32;color:white;padding:24px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:25px;font-weight:bold}
+nav{display:flex;gap:10px;flex-wrap:wrap}
+button{cursor:pointer;border:0;border-radius:10px;padding:12px 18px;font-weight:bold}
+nav button{background:#315c4b;color:white}
+nav button:hover,.primary:hover{background:#397b61}
+.hero{background:linear-gradient(125deg,#173c32,#37785c);color:white;padding:65px 8%}
+.hero h1{font-size:42px;margin:0 0 15px}
+.hero p{font-size:17px;max-width:550px;line-height:1.7}
+main{max-width:1150px;margin:auto;padding:30px 20px}
+section{margin-bottom:50px}
+h2{font-size:27px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card,.panel{background:white;border-radius:16px;padding:23px;box-shadow:0 5px 20px #0000000b}
+.card h3{margin-top:0}
+.price{font-size:24px;color:#267653;font-weight:bold}
+.muted{color:#718078}
+.primary{background:#215f47;color:white}
+.secondary{background:#e4eee7;color:#215f47}
+.danger{background:#fae6e3;color:#a7332b}
+input,select{width:100%;padding:13px;margin:7px 0 15px;border:1px solid #ccd6cf;border-radius:9px;background:white;font-size:15px}
+label{font-weight:bold;font-size:14px}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
+.hidden{display:none}
+.visit{display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid #e4e8e4;padding:15px 0;flex-wrap:wrap}
+.notice{padding:15px;background:#e7f3e9;border-radius:10px;margin:15px 0;color:#215f47}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px}
+.stat{background:#edf4ed;padding:20px;border-radius:12px}
+.stat strong{font-size:30px;display:block;margin-top:10px}
+footer{text-align:center;background:#173c32;color:white;padding:30px}
+@media(max-width:600px){.hero h1{font-size:30px}header{padding:20px}nav button{padding:10px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">✦ Studio Forma</div>
+<nav>
+<button onclick="show('client')">Panel klienta</button>
+<button onclick="show('employee')">Panel pracownika</button>
+</nav>
+</header>
+
+<div class="hero">
+<h1>Piękne włosy zaczynają się tutaj.</h1>
+<p>Wybierz usługę, znajdź dogodny termin i zarezerwuj wizytę w naszym salonie fryzjerskim.</p>
+<button class="primary" onclick="goTo('booking')">Zarezerwuj wizytę</button>
+</div>
+
+<main>
+<div id="client">
+
+<section id="services">
+<h2>Nasze usługi</h2>
+<p class="muted">Sprawdź dostępne zabiegi i ich ceny.</p>
+<div class="grid" id="serviceCards"></div>
+</section>
+
+<section id="booking">
+<h2>Rezerwacja wizyty</h2>
+<div class="panel">
+<form id="bookingForm">
+<div class="formgrid">
+<div>
+<label>Imię i nazwisko</label>
+<input id="clientName" required placeholder="Jan Kowalski">
+</div>
+<div>
+<label>Numer telefonu</label>
+<input id="clientPhone" required placeholder="500 600 700">
+</div>
+<div>
+<label>Wybierz usługę</label>
+<select id="serviceSelect" required></select>
+</div>
+<div>
+<label>Pracownik salonu</label>
+<select id="employeeSelect" required>
+<option>Anna</option>
+<option>Kasia</option>
+<option>Monika</option>
+</select>
+</div>
+<div>
+<label>Data wizyty</label>
+<input id="visitDate" type="date" required>
+</div>
+<div>
+<label>Godzina wizyty</label>
+<select id="visitTime" required></select>
+</div>
+</div>
+<button class="primary" type="submit">Potwierdź rezerwację</button>
+</form>
+<div id="bookingMessage"></div>
+</div>
+</section>
+
+<section>
+<h2>Historia i anulowanie wizyt</h2>
+<div class="panel">
+<label>Podaj numer telefonu</label>
+<input id="historyPhone" placeholder="Numer użyty podczas rezerwacji">
+<button class="secondary" onclick="renderHistory()">Wyświetl historię</button>
+<div id="historyList"></div>
+</div>
+</section>
+
+</div>
+
+<div id="employee" class="hidden">
+
+<section>
+<h2>Panel pracownika salonu</h2>
+<p class="muted">Zarządzanie wizytami, usługami, terminami i raportami.</p>
+<div class="stats">
+<div class="stat">Wszystkie rezerwacje<strong id="statAll">0</strong></div>
+<div class="stat">Aktywne wizyty<strong id="statActive">0</strong></div>
+<div class="stat">Anulowane wizyty<strong id="statCancelled">0</strong></div>
+</div>
+</section>
+
+<section>
+<h2>Harmonogram wizyt</h2>
+<div class="panel" id="employeeVisits"></div>
+</section>
+
+<section>
+<h2>Zarządzanie usługami</h2>
+<div class="panel">
+<div class="formgrid">
+<div>
+<label>Nazwa usługi</label>
+<input id="newService" placeholder="Np. Strzyżenie damskie">
+</div>
+<div>
+<label>Cena w zł</label>
+<input id="newPrice" type="number" min="1" placeholder="100">
+</div>
+<div>
+<label>Czas w minutach</label>
+<input id="newDuration" type="number" min="15" placeholder="60">
+</div>
+</div>
+<button class="primary" onclick="addService()">Dodaj usługę</button>
+<div id="manageServices"></div>
+</div>
+</section>
+
+<section>
+<h2>Zarządzanie terminami pracowników</h2>
+<div class="panel">
+<p class="muted">Zablokuj termin, aby klienci nie mogli go rezerwować.</p>
+<div class="formgrid">
+<div>
+<label>Pracownik</label>
+<select id="blockEmployee">
+<option>Anna</option><option>Kasia</option><option>Monika</option>
+</select>
+</div>
+<div>
+<label>Data</label>
+<input id="blockDate" type="date">
+</div>
+<div>
+<label>Godzina</label>
+<select id="blockTime"></select>
+</div>
+</div>
+<button class="primary" onclick="blockSlot()">Zablokuj termin</button>
+<div id="blockedList"></div>
+</div>
+</section>
+
+<section>
+<h2>Generowanie raportów</h2>
+<div class="panel">
+<p class="muted">Podsumowanie rezerwacji i przychodów.</p>
+<button class="primary" onclick="generateReport()">Generuj raport</button>
+<div id="report"></div>
+</div>
+</section>
+
+</div>
+</main>
+
+<footer>© 2026 Studio Forma — System rezerwacji wizyt</footer>
+
+<script>
+const KEY="studio_forma_data_v1";
+const hours=["09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00"];
+
+const defaults={
+ services:[
+ {id:1,name:"Strzyżenie damskie",price:100,duration:60},
+ {id:2,name:"Strzyżenie męskie",price:65,duration:30},
+ {id:3,name:"Koloryzacja",price:220,duration:120},
+ {id:4,name:"Modelowanie",price:80,duration:45},
+ {id:5,name:"Pielęgnacja włosów",price:120,duration:60},
+ {id:6,name:"Stylizacja okolicznościowa",price:160,duration:90}
+ ],
+ visits:[],
+ blocked:[]
+};
+
+let data;
+try{data=JSON.parse(localStorage.getItem(KEY))||defaults}
+catch(e){data=defaults}
+
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function el(id){return document.getElementById(id)}
+function safe(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c])
+}
+function show(page){
+ el("client").classList.toggle("hidden",page!=="client");
+ el("employee").classList.toggle("hidden",page!=="employee");
+ if(page==="employee")renderEmployee();
+ window.scrollTo(0,0);
+}
+function goTo(id){show("client");el(id).scrollIntoView({behavior:"smooth"})}
+
+function renderServices(){
+ el("serviceCards").innerHTML=data.services.map(s=>`
+ <div class="card">
+ <h3>${safe(s.name)}</h3>
+ <p class="muted">Czas trwania: ${s.duration} min</p>
+ <p class="price">${s.price} zł</p>
+ <button class="primary" onclick="chooseService(${s.id})">Wybierz usługę</button>
+ </div>`).join("");
+ el("serviceSelect").innerHTML=data.services.map(s=>
+ `<option value="${s.id}">${safe(s.name)} — ${s.price} zł</option>`).join("");
+ el("manageServices").innerHTML=data.services.map(s=>`
+ <div class="visit">
+ <span>${safe(s.name)} — ${s.price} zł / ${s.duration} min</span>
+ <button class="danger" onclick="deleteService(${s.id})">Usuń</button>
+ </div>`).join("");
+}
+function chooseService(id){
+ el("serviceSelect").value=id;
+ goTo("booking");
+}
+function fillHours(){
+ ["visitTime","blockTime"].forEach(id=>{
+ el(id).innerHTML=hours.map(h=>`<option>${h}</option>`).join("");
+ });
+}
+function available(employee,date,time){
+ return !data.visits.some(v=>v.employee===employee&&v.date===date&&v.time===time&&v.status==="Aktywna")
+ &&!data.blocked.some(b=>b.employee===employee&&b.date===date&&b.time===time);
+}
+
+el("bookingForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const name=el("clientName").value.trim();
+ const phone=el("clientPhone").value.replace(/\s/g,"");
+ const serviceId=Number(el("serviceSelect").value);
+ const employee=el("employeeSelect").value;
+ const date=el("visitDate").value;
+ const time=el("visitTime").value;
+ const start=new Date(date+"T"+time);
+ if(!name||!phone||!Number.isFinite(start.getTime())||start<=new Date()){
+ el("bookingMessage").innerHTML='<div class="notice">Podaj poprawne dane i przyszły termin.</div>';
+ return;
+ }
+ if(!available(employee,date,time)){
+ el("bookingMessage").innerHTML='<div class="notice">Ten termin jest zajęty. Wybierz inny.</div>';
+ return;
+ }
+ const service=data.services.find(s=>s.id===serviceId);
+ if(!service)return;
+ data.visits.push({
+ id:Date.now(),name,phone,serviceId,serviceName:service.name,
+ price:service.price,employee,date,time,status:"Aktywna"
+ });
+ save();
+ el("bookingMessage").innerHTML='<div class="notice">Wizyta została zarezerwowana! Otrzymujesz potwierdzenie rezerwacji na stronie.</div>';
+ el("bookingForm").reset();
+ renderEmployee();
+});
+
+function cancelVisit(id){
+ const v=data.visits.find(v=>v.id===id);
+ if(!v||v.status!=="Aktywna")return;
+ if(!confirm("Czy na pewno anulować wizytę?"))return;
+ v.status="Anulowana";
+ save();renderHistory();renderEmployee();
+}
+function visitHTML(v,allowCancel){
+ return `<div class="visit">
+ <div><strong>${safe(v.serviceName)}</strong><br>
+ <span class="muted">${safe(v.date)} · ${safe(v.time)} · ${safe(v.employee)}<br>
+ ${safe(v.name)} · ${v.price} zł · ${safe(v.status)}</span></div>
+ ${allowCancel&&v.status==="Aktywna"?
+ `<button class="danger" onclick="cancelVisit(${v.id})">Anuluj wizytę</button>`:""}
+ </div>`;
+}
+function renderHistory(){
+ const phone=el("historyPhone").value.replace(/\s/g,"");
+ const visits=data.visits.filter(v=>v.phone===phone&&phone);
+ el("historyList").innerHTML=visits.length?
+ visits.map(v=>visitHTML(v,true)).join(""):
+ '<p class="muted">Nie znaleziono wizyt dla tego numeru.</p>';
+}
+function renderEmployee(){
+ el("statAll").textContent=data.visits.length;
+ el("statActive").textContent=data.visits.filter(v=>v.status==="Aktywna").length;
+ el("statCancelled").textContent=data.visits.filter(v=>v.status==="Anulowana").length;
+ el("employeeVisits").innerHTML=data.visits.length?
+ [...data.visits].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))
+ .map(v=>visitHTML(v,true)).join(""):
+ '<p class="muted">Brak rezerwacji.</p>';
+ renderBlocked();
+}
+function addService(){
+ const name=el("newService").value.trim();
+ const price=Number(el("newPrice").value);
+ const duration=Number(el("newDuration").value);
+ if(!name||price<=0||duration<=0){alert("Uzupełnij poprawnie dane usługi.");return}
+ data.services.push({id:Date.now(),name,price,duration});
+ save();renderServices();
+ ["newService","newPrice","newDuration"].forEach(id=>el(id).value="");
+}
+function deleteService(id){
+ if(!confirm("Usunąć usługę?"))return;
+ data.services=data.services.filter(s=>s.id!==id);
+ save();renderServices();
+}
+function blockSlot(){
+ const employee=el("blockEmployee").value;
+ const date=el("blockDate").value;
+ const time=el("blockTime").value;
+ if(!date){alert("Wybierz datę.");return}
+ if(!available(employee,date,time)){alert("Termin jest już zajęty lub zablokowany.");return}
+ data.blocked.push({id:Date.now(),employee,date,time});
+ save();renderBlocked();
+}
+function unblock(id){
+ data.blocked=data.blocked.filter(b=>b.id!==id);
+ save();renderBlocked();
+}
+function renderBlocked(){
+ el("blockedList").innerHTML=data.blocked.map(b=>`
+ <div class="visit">
+ <span>${safe(b.employee)} · ${safe(b.date)} · ${safe(b.time)}</span>
+ <button class="secondary" onclick="unblock(${b.id})">Odblokuj</button>
+ </div>`).join("");
+}
+function generateReport(){
+ const active=data.visits.filter(v=>v.status==="Aktywna");
+ const revenue=active.reduce((sum,v)=>sum+v.price,0);
+ el("report").innerHTML=`
+ <div class="notice">
+ <strong>Raport Studio Forma</strong><br><br>
+ Wszystkie rezerwacje: ${data.visits.length}<br>
+ Aktywne wizyty: ${active.length}<br>
+ Anulowane wizyty: ${data.visits.length-active.length}<br>
+ Wartość aktywnych rezerwacji: ${revenue} zł
+ </div>`;
+}
+const today=new Date();
+const localDate=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+el("visitDate").min=localDate;
+el("blockDate").min=localDate;
+fillHours();renderServices();renderEmployee();
+</script>
+</body>
+</html>
