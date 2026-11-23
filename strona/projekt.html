@@ -1,379 +1,834 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Studio Forma — Salon fryzjerski</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#f5f5f0;color:#24342c;font-family:Arial,sans-serif}
-header{background:#173c32;color:white;padding:24px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-.logo{font-size:25px;font-weight:bold}
-nav{display:flex;gap:10px;flex-wrap:wrap}
-button{cursor:pointer;border:0;border-radius:10px;padding:12px 18px;font-weight:bold}
-nav button{background:#315c4b;color:white}
-nav button:hover,.primary:hover{background:#397b61}
-.hero{background:linear-gradient(125deg,#173c32,#37785c);color:white;padding:65px 8%}
-.hero h1{font-size:42px;margin:0 0 15px}
-.hero p{font-size:17px;max-width:550px;line-height:1.7}
-main{max-width:1150px;margin:auto;padding:30px 20px}
-section{margin-bottom:50px}
-h2{font-size:27px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.card,.panel{background:white;border-radius:16px;padding:23px;box-shadow:0 5px 20px #0000000b}
-.card h3{margin-top:0}
-.price{font-size:24px;color:#267653;font-weight:bold}
-.muted{color:#718078}
-.primary{background:#215f47;color:white}
-.secondary{background:#e4eee7;color:#215f47}
-.danger{background:#fae6e3;color:#a7332b}
-input,select{width:100%;padding:13px;margin:7px 0 15px;border:1px solid #ccd6cf;border-radius:9px;background:white;font-size:15px}
-label{font-weight:bold;font-size:14px}
-.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
-.hidden{display:none}
-.visit{display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid #e4e8e4;padding:15px 0;flex-wrap:wrap}
-.notice{padding:15px;background:#e7f3e9;border-radius:10px;margin:15px 0;color:#215f47}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px}
-.stat{background:#edf4ed;padding:20px;border-radius:12px}
-.stat strong{font-size:30px;display:block;margin-top:10px}
-footer{text-align:center;background:#173c32;color:white;padding:30px}
-@media(max-width:600px){.hero h1{font-size:30px}header{padding:20px}nav button{padding:10px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio Forma | Salon fryzjerski</title>
+  <link rel="stylesheet" href="projekt.css">
 </head>
 <body>
 
-<header>
-<div class="logo">✦ Studio Forma</div>
-<nav>
-<button onclick="show('client')">Panel klienta</button>
-<button onclick="show('employee')">Panel pracownika</button>
-</nav>
+<header class="header container">
+  <a class="logo" href="#start">
+    studio <span>forma.</span>
+    <small>HAIR & BEAUTY STUDIO</small>
+  </a>
+  <nav aria-label="Menu główne">
+    <a href="#uslugi">Usługi</a>
+    <a href="#rezerwacja">Rezerwacja</a>
+    <a href="#moje-wizyty">Moje wizyty</a>
+    <button class="button button-small" id="openLogin">
+      Panel pracownika
+    </button>
+  </nav>
 </header>
 
-<div class="hero">
-<h1>Piękne włosy zaczynają się tutaj.</h1>
-<p>Wybierz usługę, znajdź dogodny termin i zarezerwuj wizytę w naszym salonie fryzjerskim.</p>
-<button class="primary" onclick="goTo('booking')">Zarezerwuj wizytę</button>
-</div>
-
 <main>
-<div id="client">
+  <section class="hero container" id="start">
+    <div class="hero-copy">
+      <span class="eyebrow">SALON FRYZJERSKI STUDIO FORMA</span>
+      <h1>Twoje włosy.<br><em>Twoja chwila.</em></h1>
+      <p>
+        Profesjonalne usługi fryzjerskie, przyjazna atmosfera
+        i wygodne rezerwacje online. Zadbaj o swój styl razem z nami.
+      </p>
+      <div class="hero-actions">
+        <a class="button" href="#rezerwacja">Umów wizytę ↗</a>
+        <a class="text-link" href="#uslugi">Poznaj usługi →</a>
+      </div>
+      <div class="hero-note">
+        ✦ Profesjonalna pielęgnacja &nbsp; ✦ Rezerwacje online
+      </div>
+    </div>
 
-<section id="services">
-<h2>Nasze usługi</h2>
-<p class="muted">Sprawdź dostępne zabiegi i ich ceny.</p>
-<div class="grid" id="serviceCards"></div>
-</section>
+    <div class="hero-photo">
+      <img
+        src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1300&q=85"
+        alt="Wnętrze salonu fryzjerskiego"
+      >
+      <div class="photo-caption">
+        <span>✦ STUDIO FORMA</span>
+        <strong>Piękno zaczyna się tutaj.</strong>
+      </div>
+    </div>
+  </section>
 
-<section id="booking">
-<h2>Rezerwacja wizyty</h2>
-<div class="panel">
-<form id="bookingForm">
-<div class="formgrid">
-<div>
-<label>Imię i nazwisko</label>
-<input id="clientName" required placeholder="Jan Kowalski">
-</div>
-<div>
-<label>Numer telefonu</label>
-<input id="clientPhone" required placeholder="500 600 700">
-</div>
-<div>
-<label>Wybierz usługę</label>
-<select id="serviceSelect" required></select>
-</div>
-<div>
-<label>Pracownik salonu</label>
-<select id="employeeSelect" required>
-<option>Anna</option>
-<option>Kasia</option>
-<option>Monika</option>
-</select>
-</div>
-<div>
-<label>Data wizyty</label>
-<input id="visitDate" type="date" required>
-</div>
-<div>
-<label>Godzina wizyty</label>
-<select id="visitTime" required></select>
-</div>
-</div>
-<button class="primary" type="submit">Potwierdź rezerwację</button>
-</form>
-<div id="bookingMessage"></div>
-</div>
-</section>
+  <section class="intro container">
+    <span class="eyebrow">WITAJ W STUDIO FORMA</span>
+    <h2>Dobry styl zaczyna się<br>
+      <em>od dobrego samopoczucia.</em>
+    </h2>
+    <p>
+      Wybierz ulubioną usługę, fryzjera i dogodny termin.
+      Rezerwacja zajmie Ci tylko chwilę.
+    </p>
+  </section>
 
-<section>
-<h2>Historia i anulowanie wizyt</h2>
-<div class="panel">
-<label>Podaj numer telefonu</label>
-<input id="historyPhone" placeholder="Numer użyty podczas rezerwacji">
-<button class="secondary" onclick="renderHistory()">Wyświetl historię</button>
-<div id="historyList"></div>
-</div>
-</section>
+  <section class="section container" id="uslugi">
+    <div class="section-head">
+      <span class="eyebrow">01 / NASZA OFERTA</span>
+      <h2>Nasze usługi</h2>
+      <p>Sprawdź ceny i wybierz coś dla siebie.</p>
+    </div>
+    <div class="service-grid" id="serviceGrid"></div>
+  </section>
 
-</div>
+  <section class="section container" id="rezerwacja">
+    <div class="section-head">
+      <span class="eyebrow">02 / REZERWACJA ONLINE</span>
+      <h2>Umów swoją wizytę</h2>
+      <p>Wybierz usługę, pracownika oraz wolną godzinę.</p>
+    </div>
 
-<div id="employee" class="hidden">
+    <div class="booking-grid">
+      <div class="card">
+        <h3>Nowa rezerwacja</h3>
+        <p class="muted">Wypełnij formularz, aby zarezerwować termin.</p>
 
-<section>
-<h2>Panel pracownika salonu</h2>
-<p class="muted">Zarządzanie wizytami, usługami, terminami i raportami.</p>
-<div class="stats">
-<div class="stat">Wszystkie rezerwacje<strong id="statAll">0</strong></div>
-<div class="stat">Aktywne wizyty<strong id="statActive">0</strong></div>
-<div class="stat">Anulowane wizyty<strong id="statCancelled">0</strong></div>
-</div>
-</section>
+        <form id="bookingForm">
+          <div class="form-grid">
+            <label>
+              Usługa
+              <select id="service" required></select>
+            </label>
+            <label>
+              Fryzjer
+              <select id="employee" required>
+                <option>Anna</option>
+                <option>Kasia</option>
+                <option>Monika</option>
+              </select>
+            </label>
+            <label>
+              Data wizyty
+              <input id="date" type="date" required>
+            </label>
+            <label>
+              Dostępna godzina
+              <select id="time" required></select>
+            </label>
+            <label>
+              Imię i nazwisko
+              <input id="client" type="text" minlength="3"
+                     placeholder="Jan Kowalski" required>
+            </label>
+            <label>
+              Numer telefonu
+              <input id="phone" type="tel"
+                     placeholder="500 600 700" required>
+            </label>
+          </div>
 
-<section>
-<h2>Harmonogram wizyt</h2>
-<div class="panel" id="employeeVisits"></div>
-</section>
+          <div class="summary">
+            <div><span>Usługa</span><strong id="sumService">—</strong></div>
+            <div><span>Termin</span><strong id="sumDate">—</strong></div>
+            <div><span>Cena</span><strong id="sumPrice">—</strong></div>
+          </div>
 
-<section>
-<h2>Zarządzanie usługami</h2>
-<div class="panel">
-<div class="formgrid">
-<div>
-<label>Nazwa usługi</label>
-<input id="newService" placeholder="Np. Strzyżenie damskie">
-</div>
-<div>
-<label>Cena w zł</label>
-<input id="newPrice" type="number" min="1" placeholder="100">
-</div>
-<div>
-<label>Czas w minutach</label>
-<input id="newDuration" type="number" min="15" placeholder="60">
-</div>
-</div>
-<button class="primary" onclick="addService()">Dodaj usługę</button>
-<div id="manageServices"></div>
-</div>
-</section>
+          <button class="button full" type="submit">
+            Potwierdź rezerwację ↗
+          </button>
+        </form>
+      </div>
 
-<section>
-<h2>Zarządzanie terminami pracowników</h2>
-<div class="panel">
-<p class="muted">Zablokuj termin, aby klienci nie mogli go rezerwować.</p>
-<div class="formgrid">
-<div>
-<label>Pracownik</label>
-<select id="blockEmployee">
-<option>Anna</option><option>Kasia</option><option>Monika</option>
-</select>
-</div>
-<div>
-<label>Data</label>
-<input id="blockDate" type="date">
-</div>
-<div>
-<label>Godzina</label>
-<select id="blockTime"></select>
-</div>
-</div>
-<button class="primary" onclick="blockSlot()">Zablokuj termin</button>
-<div id="blockedList"></div>
-</div>
-</section>
+      <aside class="card guide">
+        <span class="eyebrow">JAK TO DZIAŁA?</span>
+        <h3>Rezerwacja w 4 krokach</h3>
 
-<section>
-<h2>Generowanie raportów</h2>
-<div class="panel">
-<p class="muted">Podsumowanie rezerwacji i przychodów.</p>
-<button class="primary" onclick="generateReport()">Generuj raport</button>
-<div id="report"></div>
-</div>
-</section>
+        <div class="step">
+          <b>01</b>
+          <div>
+            <strong>Wybierz usługę</strong>
+            <p>Sprawdź ofertę i ceny.</p>
+          </div>
+        </div>
+        <div class="step">
+          <b>02</b>
+          <div>
+            <strong>Wybierz termin</strong>
+            <p>Sprawdź wolne godziny.</p>
+          </div>
+        </div>
+        <div class="step">
+          <b>03</b>
+          <div>
+            <strong>Podaj dane</strong>
+            <p>Wpisz imię i numer telefonu.</p>
+          </div>
+        </div>
+        <div class="step">
+          <b>04</b>
+          <div>
+            <strong>Potwierdź wizytę</strong>
+            <p>Otrzymasz potwierdzenie na stronie.</p>
+          </div>
+        </div>
 
-</div>
+        <img class="guide-photo"
+             src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=900&q=85"
+             alt="Stanowiska fryzjerskie">
+      </aside>
+    </div>
+  </section>
+
+  <section class="section container" id="moje-wizyty">
+    <div class="section-head">
+      <span class="eyebrow">03 / TWOJE REZERWACJE</span>
+      <h2>Moje wizyty</h2>
+      <p>Sprawdź historię i anuluj wybraną wizytę.</p>
+    </div>
+    <div class="card">
+      <label class="field-label" for="lookup">
+        Numer telefonu podany przy rezerwacji
+      </label>
+      <div class="search-row">
+        <input id="lookup" type="tel" placeholder="Wpisz numer telefonu">
+        <button class="button" id="findVisits">Pokaż wizyty</button>
+      </div>
+      <div id="myVisits" class="empty">
+        Wpisz numer telefonu, aby zobaczyć wizyty.
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer>© 2026 Studio Forma — System rezerwacji wizyt</footer>
+<section class="staff-section" id="staffPanel" hidden>
+  <div class="container">
+    <div class="staff-heading">
+      <div>
+        <span class="eyebrow">04 / PANEL PRACOWNIKA</span>
+        <h2>Panel pracownika</h2>
+        <p>Sprawdź liczbę klientów i zarządzaj terminami.</p>
+      </div>
+      <button class="outline" id="logout">Wyloguj się</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <span>Aktywne rezerwacje</span>
+        <strong id="countActive">0</strong>
+      </div>
+      <div class="stat">
+        <span>Umówieni klienci</span>
+        <strong id="countClients">0</strong>
+      </div>
+      <div class="stat">
+        <span>Wizyty dzisiaj</span>
+        <strong id="countToday">0</strong>
+      </div>
+      <div class="stat">
+        <span>Anulowane wizyty</span>
+        <strong id="countCancelled">0</strong>
+      </div>
+    </div>
+
+    <div class="card staff-card">
+      <h3>Lista umówionych klientów</h3>
+      <div id="staffVisits" class="empty">Brak rezerwacji.</div>
+    </div>
+
+    <div class="card staff-card">
+      <h3>Zablokuj lub odblokuj termin</h3>
+      <div class="form-grid">
+        <label>
+          Pracownik
+          <select id="blockEmployee">
+            <option>Anna</option>
+            <option>Kasia</option>
+            <option>Monika</option>
+          </select>
+        </label>
+        <label>
+          Data
+          <input id="blockDate" type="date">
+        </label>
+        <label>
+          Godzina
+          <select id="blockTime"></select>
+        </label>
+        <div class="button-field">
+          <button class="button full" id="toggleBlock">
+            Zmień dostępność
+          </button>
+        </div>
+      </div>
+      <div id="blockedList" class="empty">
+        Brak zablokowanych terminów.
+      </div>
+    </div>
+
+    <div class="card staff-card">
+      <h3>Wartość aktywnych rezerwacji</h3>
+      <div class="report" id="totalValue">0 zł</div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div>
+      <strong>studio forma.</strong>
+      <p>Hair & Beauty Studio</p>
+    </div>
+    <span>© 2026 Studio Forma · Projekt demonstracyjny</span>
+  </div>
+</footer>
+
+<!-- LOGOWANIE -->
+<div class="overlay" id="loginModal" hidden>
+  <div class="login-box" role="dialog"
+       aria-modal="true" aria-labelledby="loginHeading">
+    <button class="close" id="closeLogin" aria-label="Zamknij">×</button>
+    <span class="eyebrow">STUDIO FORMA / PRACOWNIK</span>
+    <h2 id="loginHeading">Logowanie pracownika</h2>
+    <p class="muted">Zaloguj się, aby otworzyć panel salonu.</p>
+
+    <form id="loginForm">
+      <label>
+        Login
+        <input id="username" autocomplete="username" required>
+      </label>
+      <label>
+        Hasło
+        <input id="password" type="password"
+               autocomplete="current-password" required>
+      </label>
+
+      <div class="hint">
+        <strong>💡 Podpowiedź do logowania</strong>
+        <p>Login: <b>pracownik</b></p>
+        <p>Hasło: <b>Studio2026!</b></p>
+        <small>Przykładowe dane do projektu szkolnego.</small>
+      </div>
+
+      <p class="error" id="loginError" hidden>
+        Nieprawidłowy login lub hasło.
+      </p>
+
+      <button class="button full" type="submit">Zaloguj się</button>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
 
 <script>
-const KEY="studio_forma_data_v1";
-const hours=["09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00"];
+'use strict';
 
-const defaults={
- services:[
- {id:1,name:"Strzyżenie damskie",price:100,duration:60},
- {id:2,name:"Strzyżenie męskie",price:65,duration:30},
- {id:3,name:"Koloryzacja",price:220,duration:120},
- {id:4,name:"Modelowanie",price:80,duration:45},
- {id:5,name:"Pielęgnacja włosów",price:120,duration:60},
- {id:6,name:"Stylizacja okolicznościowa",price:160,duration:90}
- ],
- visits:[],
- blocked:[]
-};
+const $ = id => document.getElementById(id);
+const STORAGE = 'studio_forma_poprawione_v1';
+
+const services = [
+  {
+    id: 1,
+    name: 'Strzyżenie damskie',
+    price: 120,
+    duration: 60,
+    desc: 'Profesjonalne strzyżenie i stylizacja.',
+    image: 'https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=750&q=85'
+  },
+  {
+    id: 2,
+    name: 'Strzyżenie męskie',
+    price: 70,
+    duration: 30,
+    desc: 'Klasyczne i nowoczesne fryzury męskie.',
+    image: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=750&q=85'
+  },
+  {
+    id: 3,
+    name: 'Koloryzacja',
+    price: 240,
+    duration: 120,
+    desc: 'Piękny kolor i naturalny blask włosów.',
+    image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=750&q=85'
+  },
+  {
+    id: 4,
+    name: 'Modelowanie',
+    price: 90,
+    duration: 45,
+    desc: 'Stylizacja włosów na każdą okazję.',
+    image: 'https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=750&q=85'
+  },
+  {
+    id: 5,
+    name: 'Pielęgnacja włosów',
+    price: 150,
+    duration: 60,
+    desc: 'Regeneracja i odżywienie włosów.',
+    image: 'https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=750&q=85'
+  },
+  {
+    id: 6,
+    name: 'Stylizacja okolicznościowa',
+    price: 180,
+    duration: 90,
+    desc: 'Elegancka fryzura na wyjątkowy dzień.',
+    image: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=750&q=85'
+  }
+];
+
+const hours = [
+  '09:00', '10:00', '11:00', '12:00',
+  '13:00', '14:00', '15:00', '16:00', '17:00'
+];
 
 let data;
-try{data=JSON.parse(localStorage.getItem(KEY))||defaults}
-catch(e){data=defaults}
 
-function save(){localStorage.setItem(KEY,JSON.stringify(data))}
-function el(id){return document.getElementById(id)}
-function safe(s){
- return String(s).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- })[c])
-}
-function show(page){
- el("client").classList.toggle("hidden",page!=="client");
- el("employee").classList.toggle("hidden",page!=="employee");
- if(page==="employee")renderEmployee();
- window.scrollTo(0,0);
-}
-function goTo(id){show("client");el(id).scrollIntoView({behavior:"smooth"})}
+try {
+  data = JSON.parse(localStorage.getItem(STORAGE));
+} catch (e) {}
 
-function renderServices(){
- el("serviceCards").innerHTML=data.services.map(s=>`
- <div class="card">
- <h3>${safe(s.name)}</h3>
- <p class="muted">Czas trwania: ${s.duration} min</p>
- <p class="price">${s.price} zł</p>
- <button class="primary" onclick="chooseService(${s.id})">Wybierz usługę</button>
- </div>`).join("");
- el("serviceSelect").innerHTML=data.services.map(s=>
- `<option value="${s.id}">${safe(s.name)} — ${s.price} zł</option>`).join("");
- el("manageServices").innerHTML=data.services.map(s=>`
- <div class="visit">
- <span>${safe(s.name)} — ${s.price} zł / ${s.duration} min</span>
- <button class="danger" onclick="deleteService(${s.id})">Usuń</button>
- </div>`).join("");
-}
-function chooseService(id){
- el("serviceSelect").value=id;
- goTo("booking");
-}
-function fillHours(){
- ["visitTime","blockTime"].forEach(id=>{
- el(id).innerHTML=hours.map(h=>`<option>${h}</option>`).join("");
- });
-}
-function available(employee,date,time){
- return !data.visits.some(v=>v.employee===employee&&v.date===date&&v.time===time&&v.status==="Aktywna")
- &&!data.blocked.some(b=>b.employee===employee&&b.date===date&&b.time===time);
+if (!data || !Array.isArray(data.visits) ||
+    !Array.isArray(data.blocked)) {
+  data = { visits: [], blocked: [] };
 }
 
-el("bookingForm").addEventListener("submit",e=>{
- e.preventDefault();
- const name=el("clientName").value.trim();
- const phone=el("clientPhone").value.replace(/\s/g,"");
- const serviceId=Number(el("serviceSelect").value);
- const employee=el("employeeSelect").value;
- const date=el("visitDate").value;
- const time=el("visitTime").value;
- const start=new Date(date+"T"+time);
- if(!name||!phone||!Number.isFinite(start.getTime())||start<=new Date()){
- el("bookingMessage").innerHTML='<div class="notice">Podaj poprawne dane i przyszły termin.</div>';
- return;
- }
- if(!available(employee,date,time)){
- el("bookingMessage").innerHTML='<div class="notice">Ten termin jest zajęty. Wybierz inny.</div>';
- return;
- }
- const service=data.services.find(s=>s.id===serviceId);
- if(!service)return;
- data.visits.push({
- id:Date.now(),name,phone,serviceId,serviceName:service.name,
- price:service.price,employee,date,time,status:"Aktywna"
- });
- save();
- el("bookingMessage").innerHTML='<div class="notice">Wizyta została zarezerwowana! Otrzymujesz potwierdzenie rezerwacji na stronie.</div>';
- el("bookingForm").reset();
- renderEmployee();
+let loggedIn =
+  sessionStorage.getItem('studio_forma_staff') === 'yes';
+
+const save = () =>
+  localStorage.setItem(STORAGE, JSON.stringify(data));
+
+const today = () => {
+  const d = new Date();
+  return [
+    d.getFullYear(),
+    String(d.getMonth() + 1).padStart(2, '0'),
+    String(d.getDate()).padStart(2, '0')
+  ].join('-');
+};
+
+const phone = s => String(s).replace(/\D/g, '');
+
+const safe = s =>
+  String(s ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[c]));
+
+const money = n =>
+  Number(n).toLocaleString('pl-PL') + ' zł';
+
+function notify(message) {
+  $('toast').textContent = message;
+  $('toast').classList.add('show');
+
+  setTimeout(() => {
+    $('toast').classList.remove('show');
+  }, 3500);
+}
+
+// USŁUGI
+
+function renderServices() {
+  $('serviceGrid').innerHTML = services.map(s => `
+    <article class="service-card">
+      <img src="${s.image}" alt="${safe(s.name)}">
+      <div class="service-content">
+        <span class="eyebrow">${s.duration} MINUT</span>
+        <h3>${safe(s.name)}</h3>
+        <p>${safe(s.desc)}</p>
+        <div class="service-bottom">
+          <strong>${money(s.price)}</strong>
+          <button class="service-button" data-service="${s.id}">
+            Wybierz →
+          </button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+
+  $('service').innerHTML = services.map(s => `
+    <option value="${s.id}">
+      ${safe(s.name)} — ${money(s.price)}
+    </option>
+  `).join('');
+
+  document.querySelectorAll('[data-service]').forEach(b => {
+    b.addEventListener('click', () => {
+      $('service').value = b.dataset.service;
+      updateSummary();
+      $('rezerwacja').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+}
+
+// TERMINY
+
+function slotTaken(date, time, employee) {
+  return data.visits.some(v =>
+    v.date === date &&
+    v.time === time &&
+    v.employee === employee &&
+    v.status === 'Aktywna'
+  );
+}
+
+function slotBlocked(date, time, employee) {
+  return data.blocked.some(b =>
+    b.date === date &&
+    b.time === time &&
+    b.employee === employee
+  );
+}
+
+function refreshTimes() {
+  const date = $('date').value;
+  const employee = $('employee').value;
+
+  const free = hours.filter(time =>
+    date &&
+    new Date(date + 'T' + time + ':00') > new Date() &&
+    !slotTaken(date, time, employee) &&
+    !slotBlocked(date, time, employee)
+  );
+
+  $('time').innerHTML = free.length
+    ? free.map(t => `<option value="${t}">${t}</option>`).join('')
+    : '<option value="">Brak wolnych godzin</option>';
+
+  updateSummary();
+}
+
+function updateSummary() {
+  const s = services.find(
+    x => x.id === Number($('service').value)
+  );
+
+  $('sumService').textContent = s ? s.name : '—';
+  $('sumPrice').textContent = s ? money(s.price) : '—';
+
+  $('sumDate').textContent =
+    $('date').value && $('time').value
+      ? $('date').value + ' · ' + $('time').value
+      : 'Wybierz termin';
+}
+
+// REZERWACJA
+
+$('bookingForm').addEventListener('submit', e => {
+  e.preventDefault();
+
+  const s = services.find(
+    x => x.id === Number($('service').value)
+  );
+
+  const date = $('date').value;
+  const time = $('time').value;
+  const employee = $('employee').value;
+  const number = phone($('phone').value);
+
+  if (
+    !s ||
+    !time ||
+    number.length < 9 ||
+    new Date(date + 'T' + time + ':00') <= new Date() ||
+    slotTaken(date, time, employee) ||
+    slotBlocked(date, time, employee)
+  ) {
+    notify('Sprawdź dane i wybierz wolny termin.');
+    refreshTimes();
+    return;
+  }
+
+  data.visits.push({
+    id: Date.now(),
+    name: $('client').value.trim(),
+    phone: number,
+    service: s.name,
+    price: s.price,
+    date,
+    time,
+    employee,
+    status: 'Aktywna'
+  });
+
+  save();
+
+  $('lookup').value = $('phone').value;
+  $('bookingForm').reset();
+  $('date').value = today();
+
+  refreshTimes();
+  renderMyVisits();
+  renderStaff();
+
+  notify('Wizyta została potwierdzona!');
+
+  $('moje-wizyty').scrollIntoView({
+    behavior: 'smooth'
+  });
 });
 
-function cancelVisit(id){
- const v=data.visits.find(v=>v.id===id);
- if(!v||v.status!=="Aktywna")return;
- if(!confirm("Czy na pewno anulować wizytę?"))return;
- v.status="Anulowana";
- save();renderHistory();renderEmployee();
+// MOJE WIZYTY
+
+function renderMyVisits() {
+  const number = phone($('lookup').value);
+
+  if (number.length < 9) {
+    $('myVisits').innerHTML = 'Wpisz poprawny numer telefonu.';
+    return;
+  }
+
+  const found = data.visits
+    .filter(v => v.phone === number)
+    .sort((a, b) => b.id - a.id);
+
+  $('myVisits').innerHTML = found.length
+    ? found.map(v => `
+        <div class="visit">
+          <div>
+            <strong>${safe(v.service)}</strong>
+            <p>
+              ${safe(v.date)} · ${safe(v.time)} ·
+              ${safe(v.employee)} · ${money(v.price)}
+            </p>
+            <span class="pill">${safe(v.status)}</span>
+          </div>
+          ${v.status === 'Aktywna'
+            ? `<button class="outline" data-cancel="${v.id}">
+                 Anuluj
+               </button>`
+            : ''}
+        </div>
+      `).join('')
+    : 'Brak wizyt dla tego numeru.';
+
+  document.querySelectorAll('[data-cancel]').forEach(b => {
+    b.addEventListener('click', () => {
+      cancelVisit(Number(b.dataset.cancel));
+    });
+  });
 }
-function visitHTML(v,allowCancel){
- return `<div class="visit">
- <div><strong>${safe(v.serviceName)}</strong><br>
- <span class="muted">${safe(v.date)} · ${safe(v.time)} · ${safe(v.employee)}<br>
- ${safe(v.name)} · ${v.price} zł · ${safe(v.status)}</span></div>
- ${allowCancel&&v.status==="Aktywna"?
- `<button class="danger" onclick="cancelVisit(${v.id})">Anuluj wizytę</button>`:""}
- </div>`;
+
+function cancelVisit(id) {
+  const v = data.visits.find(x => x.id === id);
+
+  if (
+    !v ||
+    v.status !== 'Aktywna' ||
+    !confirm('Czy na pewno anulować wizytę?')
+  ) return;
+
+  v.status = 'Anulowana';
+  save();
+
+  renderMyVisits();
+  refreshTimes();
+  renderStaff();
+
+  notify('Wizyta została anulowana.');
 }
-function renderHistory(){
- const phone=el("historyPhone").value.replace(/\s/g,"");
- const visits=data.visits.filter(v=>v.phone===phone&&phone);
- el("historyList").innerHTML=visits.length?
- visits.map(v=>visitHTML(v,true)).join(""):
- '<p class="muted">Nie znaleziono wizyt dla tego numeru.</p>';
+
+// LOGOWANIE
+
+function showLogin() {
+  if (loggedIn) {
+    showStaff();
+    return;
+  }
+
+  $('loginError').hidden = true;
+  $('loginModal').hidden = false;
+  $('username').focus();
 }
-function renderEmployee(){
- el("statAll").textContent=data.visits.length;
- el("statActive").textContent=data.visits.filter(v=>v.status==="Aktywna").length;
- el("statCancelled").textContent=data.visits.filter(v=>v.status==="Anulowana").length;
- el("employeeVisits").innerHTML=data.visits.length?
- [...data.visits].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))
- .map(v=>visitHTML(v,true)).join(""):
- '<p class="muted">Brak rezerwacji.</p>';
- renderBlocked();
+
+function closeLogin() {
+  $('loginModal').hidden = true;
 }
-function addService(){
- const name=el("newService").value.trim();
- const price=Number(el("newPrice").value);
- const duration=Number(el("newDuration").value);
- if(!name||price<=0||duration<=0){alert("Uzupełnij poprawnie dane usługi.");return}
- data.services.push({id:Date.now(),name,price,duration});
- save();renderServices();
- ["newService","newPrice","newDuration"].forEach(id=>el(id).value="");
+
+function showStaff() {
+  if (!loggedIn) return;
+
+  $('staffPanel').hidden = false;
+  renderStaff();
+
+  $('staffPanel').scrollIntoView({
+    behavior: 'smooth'
+  });
 }
-function deleteService(id){
- if(!confirm("Usunąć usługę?"))return;
- data.services=data.services.filter(s=>s.id!==id);
- save();renderServices();
+
+$('openLogin').addEventListener('click', showLogin);
+$('closeLogin').addEventListener('click', closeLogin);
+
+$('loginModal').addEventListener('click', e => {
+  if (e.target === $('loginModal')) closeLogin();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeLogin();
+});
+
+$('loginForm').addEventListener('submit', e => {
+  e.preventDefault();
+
+  if (
+    $('username').value.trim() === 'pracownik' &&
+    $('password').value === 'Studio2026!'
+  ) {
+    loggedIn = true;
+
+    sessionStorage.setItem('studio_forma_staff', 'yes');
+
+    $('password').value = '';
+    closeLogin();
+    showStaff();
+
+    notify('Zalogowano pomyślnie.');
+  } else {
+    $('loginError').hidden = false;
+  }
+});
+
+$('logout').addEventListener('click', () => {
+  loggedIn = false;
+  sessionStorage.removeItem('studio_forma_staff');
+
+  $('staffPanel').hidden = true;
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+
+  notify('Wylogowano pracownika.');
+});
+
+// PANEL PRACOWNIKA
+
+function renderStaff() {
+  if (!loggedIn) return;
+
+  const active = data.visits.filter(
+    v => v.status === 'Aktywna'
+  );
+
+  $('countActive').textContent = active.length;
+
+  $('countClients').textContent =
+    new Set(active.map(v => v.phone)).size;
+
+  $('countToday').textContent =
+    active.filter(v => v.date === today()).length;
+
+  $('countCancelled').textContent =
+    data.visits.length - active.length;
+
+  $('totalValue').textContent = money(
+    active.reduce((sum, v) => sum + Number(v.price), 0)
+  );
+
+  $('staffVisits').innerHTML = active.length
+    ? [...active]
+        .sort((a, b) =>
+          (a.date + a.time).localeCompare(b.date + b.time)
+        )
+        .map(v => `
+          <div class="visit">
+            <div>
+              <strong>${safe(v.name)}</strong>
+              <p>${safe(v.service)} · ${safe(v.employee)}</p>
+              <p>
+                ${safe(v.date)} · ${safe(v.time)} ·
+                tel. ${safe(v.phone)}
+              </p>
+            </div>
+            <span class="pill">Umówiona</span>
+          </div>
+        `).join('')
+    : 'Brak aktywnych rezerwacji.';
+
+  $('blockedList').innerHTML = data.blocked.length
+    ? data.blocked.map(b => `
+        <div class="visit">
+          <div>
+            <strong>${safe(b.employee)}</strong>
+            <p>${safe(b.date)} · ${safe(b.time)}</p>
+          </div>
+          <span class="pill">Zablokowany</span>
+        </div>
+      `).join('')
+    : 'Brak zablokowanych terminów.';
 }
-function blockSlot(){
- const employee=el("blockEmployee").value;
- const date=el("blockDate").value;
- const time=el("blockTime").value;
- if(!date){alert("Wybierz datę.");return}
- if(!available(employee,date,time)){alert("Termin jest już zajęty lub zablokowany.");return}
- data.blocked.push({id:Date.now(),employee,date,time});
- save();renderBlocked();
+
+// BLOKOWANIE TERMINÓW
+
+$('toggleBlock').addEventListener('click', () => {
+  if (!loggedIn) return;
+
+  const date = $('blockDate').value;
+  const time = $('blockTime').value;
+  const employee = $('blockEmployee').value;
+
+  if (
+    !date ||
+    !time ||
+    new Date(date + 'T' + time + ':00') <= new Date()
+  ) {
+    notify('Wybierz przyszły termin.');
+    return;
+  }
+
+  const i = data.blocked.findIndex(b =>
+    b.date === date &&
+    b.time === time &&
+    b.employee === employee
+  );
+
+  if (i >= 0) {
+    data.blocked.splice(i, 1);
+    notify('Termin odblokowany.');
+  } else {
+    if (slotTaken(date, time, employee)) {
+      notify('Na ten termin jest już rezerwacja.');
+      return;
+    }
+
+    data.blocked.push({ date, time, employee });
+    notify('Termin zablokowany.');
+  }
+
+  save();
+  refreshTimes();
+  renderStaff();
+});
+
+// URUCHOMIENIE STRONY
+
+$('findVisits').addEventListener('click', renderMyVisits);
+
+$('lookup').addEventListener('keydown', e => {
+  if (e.key === 'Enter') renderMyVisits();
+});
+
+$('date').addEventListener('change', refreshTimes);
+$('employee').addEventListener('change', refreshTimes);
+$('service').addEventListener('change', updateSummary);
+$('time').addEventListener('change', updateSummary);
+
+$('date').min = today();
+$('date').value = today();
+
+$('blockDate').min = today();
+$('blockDate').value = today();
+
+$('blockTime').innerHTML = hours
+  .map(h => `<option>${h}</option>`)
+  .join('');
+
+renderServices();
+refreshTimes();
+
+if (loggedIn) {
+  $('staffPanel').hidden = false;
+  renderStaff();
 }
-function unblock(id){
- data.blocked=data.blocked.filter(b=>b.id!==id);
- save();renderBlocked();
-}
-function renderBlocked(){
- el("blockedList").innerHTML=data.blocked.map(b=>`
- <div class="visit">
- <span>${safe(b.employee)} · ${safe(b.date)} · ${safe(b.time)}</span>
- <button class="secondary" onclick="unblock(${b.id})">Odblokuj</button>
- </div>`).join("");
-}
-function generateReport(){
- const active=data.visits.filter(v=>v.status==="Aktywna");
- const revenue=active.reduce((sum,v)=>sum+v.price,0);
- el("report").innerHTML=`
- <div class="notice">
- <strong>Raport Studio Forma</strong><br><br>
- Wszystkie rezerwacje: ${data.visits.length}<br>
- Aktywne wizyty: ${active.length}<br>
- Anulowane wizyty: ${data.visits.length-active.length}<br>
- Wartość aktywnych rezerwacji: ${revenue} zł
- </div>`;
-}
-const today=new Date();
-const localDate=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
-el("visitDate").min=localDate;
-el("blockDate").min=localDate;
-fillHours();renderServices();renderEmployee();
 </script>
+
 </body>
 </html>
