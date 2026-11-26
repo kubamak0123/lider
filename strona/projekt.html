@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -9,21 +10,23 @@
 <body>
 
 <header class="header container">
-  <a class="logo" href="#start">
+  <a href="#start" class="logo">
     studio <span>forma.</span>
     <small>HAIR & BEAUTY STUDIO</small>
   </a>
-  <nav aria-label="Menu główne">
+
+  <nav>
     <a href="#uslugi">Usługi</a>
     <a href="#rezerwacja">Rezerwacja</a>
     <a href="#moje-wizyty">Moje wizyty</a>
-    <button class="button button-small" id="openLogin">
-      Panel pracownika
+    <button id="openLogin" class="button" type="button">
+      👤 Zaloguj się
     </button>
   </nav>
 </header>
 
 <main>
+
   <section class="hero container" id="start">
     <div class="hero-copy">
       <span class="eyebrow">SALON FRYZJERSKI STUDIO FORMA</span>
@@ -43,8 +46,8 @@
 
     <div class="hero-photo">
       <img
-        src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1300&q=85"
-        alt="Wnętrze salonu fryzjerskiego"
+        src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=85"
+        alt="Salon fryzjerski"
       >
       <div class="photo-caption">
         <span>✦ STUDIO FORMA</span>
@@ -55,7 +58,8 @@
 
   <section class="intro container">
     <span class="eyebrow">WITAJ W STUDIO FORMA</span>
-    <h2>Dobry styl zaczyna się<br>
+    <h2>
+      Dobry styl zaczyna się<br>
       <em>od dobrego samopoczucia.</em>
     </h2>
     <p>
@@ -70,7 +74,7 @@
       <h2>Nasze usługi</h2>
       <p>Sprawdź ceny i wybierz coś dla siebie.</p>
     </div>
-    <div class="service-grid" id="serviceGrid"></div>
+    <div id="serviceGrid" class="service-grid"></div>
   </section>
 
   <section class="section container" id="rezerwacja">
@@ -91,27 +95,28 @@
               Usługa
               <select id="service" required></select>
             </label>
+
             <label>
               Fryzjer
-              <select id="employee" required>
-                <option>Anna</option>
-                <option>Kasia</option>
-                <option>Monika</option>
-              </select>
+              <select id="employee" required></select>
             </label>
+
             <label>
               Data wizyty
               <input id="date" type="date" required>
             </label>
+
             <label>
               Dostępna godzina
               <select id="time" required></select>
             </label>
+
             <label>
               Imię i nazwisko
               <input id="client" type="text" minlength="3"
                      placeholder="Jan Kowalski" required>
             </label>
+
             <label>
               Numer telefonu
               <input id="phone" type="tel"
@@ -120,9 +125,18 @@
           </div>
 
           <div class="summary">
-            <div><span>Usługa</span><strong id="sumService">—</strong></div>
-            <div><span>Termin</span><strong id="sumDate">—</strong></div>
-            <div><span>Cena</span><strong id="sumPrice">—</strong></div>
+            <div>
+              <span>Usługa</span>
+              <strong id="sumService">—</strong>
+            </div>
+            <div>
+              <span>Termin</span>
+              <strong id="sumDate">—</strong>
+            </div>
+            <div>
+              <span>Cena</span>
+              <strong id="sumPrice">—</strong>
+            </div>
           </div>
 
           <button class="button full" type="submit">
@@ -142,6 +156,7 @@
             <p>Sprawdź ofertę i ceny.</p>
           </div>
         </div>
+
         <div class="step">
           <b>02</b>
           <div>
@@ -149,6 +164,7 @@
             <p>Sprawdź wolne godziny.</p>
           </div>
         </div>
+
         <div class="step">
           <b>03</b>
           <div>
@@ -156,17 +172,18 @@
             <p>Wpisz imię i numer telefonu.</p>
           </div>
         </div>
+
         <div class="step">
           <b>04</b>
           <div>
             <strong>Potwierdź wizytę</strong>
-            <p>Otrzymasz potwierdzenie na stronie.</p>
+            <p>Gotowe! Termin zostanie zapisany.</p>
           </div>
         </div>
 
         <img class="guide-photo"
              src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=900&q=85"
-             alt="Stanowiska fryzjerskie">
+             alt="Wnętrze salonu">
       </aside>
     </div>
   </section>
@@ -177,30 +194,39 @@
       <h2>Moje wizyty</h2>
       <p>Sprawdź historię i anuluj wybraną wizytę.</p>
     </div>
+
     <div class="card">
       <label class="field-label" for="lookup">
         Numer telefonu podany przy rezerwacji
       </label>
+
       <div class="search-row">
-        <input id="lookup" type="tel" placeholder="Wpisz numer telefonu">
-        <button class="button" id="findVisits">Pokaż wizyty</button>
+        <input id="lookup" type="tel"
+               placeholder="Wpisz numer telefonu">
+        <button id="findVisits" class="button" type="button">
+          Pokaż wizyty
+        </button>
       </div>
+
       <div id="myVisits" class="empty">
         Wpisz numer telefonu, aby zobaczyć wizyty.
       </div>
     </div>
   </section>
+
 </main>
 
-<section class="staff-section" id="staffPanel" hidden>
+<!-- PANEL PRACOWNIKA -->
+
+<section id="staffPanel" class="staff-section" hidden>
   <div class="container">
     <div class="staff-heading">
       <div>
         <span class="eyebrow">04 / PANEL PRACOWNIKA</span>
         <h2>Panel pracownika</h2>
-        <p>Sprawdź liczbę klientów i zarządzaj terminami.</p>
+        <p>Sprawdź klientów i zarządzaj terminami.</p>
       </div>
-      <button class="outline" id="logout">Wyloguj się</button>
+      <button id="logoutStaff" class="outline">Wyloguj się</button>
     </div>
 
     <div class="stats">
@@ -228,15 +254,11 @@
     </div>
 
     <div class="card staff-card">
-      <h3>Zablokuj lub odblokuj termin</h3>
+      <h3>Blokowanie terminów</h3>
       <div class="form-grid">
         <label>
           Pracownik
-          <select id="blockEmployee">
-            <option>Anna</option>
-            <option>Kasia</option>
-            <option>Monika</option>
-          </select>
+          <select id="blockEmployee"></select>
         </label>
         <label>
           Data
@@ -247,7 +269,7 @@
           <select id="blockTime"></select>
         </label>
         <div class="button-field">
-          <button class="button full" id="toggleBlock">
+          <button id="toggleBlock" class="button full">
             Zmień dostępność
           </button>
         </div>
@@ -259,7 +281,108 @@
 
     <div class="card staff-card">
       <h3>Wartość aktywnych rezerwacji</h3>
-      <div class="report" id="totalValue">0 zł</div>
+      <div id="totalValue" class="report">0 zł</div>
+    </div>
+  </div>
+</section>
+
+<!-- PANEL ADMINISTRATORA -->
+
+<section id="adminPanel" class="staff-section" hidden>
+  <div class="container">
+    <div class="staff-heading">
+      <div>
+        <span class="eyebrow">05 / ADMINISTRATOR</span>
+        <h2>Panel administratora</h2>
+        <p>Zarządzaj pracownikami, usługami i rezerwacjami.</p>
+      </div>
+      <button id="logoutAdmin" class="outline">Wyloguj się</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <span>Pracownicy</span>
+        <strong id="adminEmployeesCount">0</strong>
+      </div>
+      <div class="stat">
+        <span>Usługi</span>
+        <strong id="adminServicesCount">0</strong>
+      </div>
+      <div class="stat">
+        <span>Aktywne wizyty</span>
+        <strong id="adminVisitsCount">0</strong>
+      </div>
+      <div class="stat">
+        <span>Wartość rezerwacji</span>
+        <strong id="adminRevenue" class="stat-money">0 zł</strong>
+      </div>
+    </div>
+
+    <div class="admin-grid">
+
+      <div class="card staff-card">
+        <h3>Pracownicy</h3>
+        <p class="muted">
+          Dodawaj i usuwaj fryzjerów dostępnych przy rezerwacji.
+        </p>
+
+        <form id="addEmployeeForm" class="inline-form">
+          <input id="newEmployee" type="text"
+                 placeholder="Imię pracownika" required>
+          <button class="button" type="submit">
+            + Dodaj
+          </button>
+        </form>
+
+        <div id="adminEmployeeList"></div>
+      </div>
+
+      <div class="card staff-card">
+        <h3>Usługi i ceny</h3>
+        <p class="muted">
+          Dodaj nową usługę, zmień cenę lub usuń usługę.
+        </p>
+
+        <form id="addServiceForm" class="admin-service-form">
+          <label>
+            Nazwa usługi
+            <input id="newServiceName" type="text"
+                   placeholder="Np. Tonowanie" required>
+          </label>
+
+          <label>
+            Cena (zł)
+            <input id="newServicePrice" type="number"
+                   min="1" max="10000" required>
+          </label>
+
+          <label>
+            Czas (minuty)
+            <input id="newServiceDuration" type="number"
+                   min="15" max="480" value="60" required>
+          </label>
+
+          <label>
+            Opis usługi
+            <input id="newServiceDesc" type="text"
+                   placeholder="Krótki opis">
+          </label>
+
+          <button class="button full" type="submit">
+            + Dodaj usługę
+          </button>
+        </form>
+
+        <div id="adminServiceList"></div>
+      </div>
+    </div>
+
+    <div class="card staff-card">
+      <h3>Wszystkie rezerwacje</h3>
+      <p class="muted">
+        Administrator może przeglądać i anulować wizyty.
+      </p>
+      <div id="adminVisits"></div>
     </div>
   </div>
 </section>
@@ -274,198 +397,277 @@
   </div>
 </footer>
 
-<!-- LOGOWANIE -->
-<div class="overlay" id="loginModal" hidden>
-  <div class="login-box" role="dialog"
-       aria-modal="true" aria-labelledby="loginHeading">
-    <button class="close" id="closeLogin" aria-label="Zamknij">×</button>
-    <span class="eyebrow">STUDIO FORMA / PRACOWNIK</span>
-    <h2 id="loginHeading">Logowanie pracownika</h2>
-    <p class="muted">Zaloguj się, aby otworzyć panel salonu.</p>
+<!-- OKNO LOGOWANIA -->
+
+<div id="loginModal" class="overlay" hidden>
+  <div class="login-box" role="dialog" aria-modal="true">
+    <button id="closeLogin" class="close"
+            type="button" aria-label="Zamknij">×</button>
+
+    <span class="eyebrow">STUDIO FORMA / LOGOWANIE</span>
+    <h2>Logowanie do panelu</h2>
+    <p class="muted">
+      Wpisz dane administratora lub pracownika.
+    </p>
 
     <form id="loginForm">
       <label>
         Login
-        <input id="username" autocomplete="username" required>
+        <input id="username" type="text"
+               autocomplete="username" required>
       </label>
+
       <label>
         Hasło
-        <input id="password" type="password"
-               autocomplete="current-password" required>
+        <span class="password-field">
+          <input id="password" type="password"
+                 autocomplete="current-password" required>
+          <button id="togglePassword" type="button"
+                  title="Pokaż lub ukryj hasło">👁</button>
+        </span>
       </label>
 
-      <div class="hint">
-        <strong>💡 Podpowiedź do logowania</strong>
-        <p>Login: <b>pracownik</b></p>
-        <p>Hasło: <b>Studio2026!</b></p>
-        <small>Przykładowe dane do projektu szkolnego.</small>
-      </div>
-
-      <p class="error" id="loginError" hidden>
+      <p id="loginError" class="error" hidden>
         Nieprawidłowy login lub hasło.
       </p>
 
-      <button class="button full" type="submit">Zaloguj się</button>
+      <button class="button full login-submit" type="submit">
+        🔐 Zaloguj się
+      </button>
     </form>
+
+    <div class="hint">
+      <strong>🔑 Dane logowania do projektu</strong>
+
+      <div class="credentials">
+        <span>Administrator</span>
+        <p>Login: <b>admin</b></p>
+        <p>Hasło: <b>Admin2026!</b></p>
+      </div>
+
+      <div class="credentials">
+        <span>Pracownik</span>
+        <p>Login: <b>pracownik</b></p>
+        <p>Hasło: <b>Studio2026!</b></p>
+      </div>
+
+      <small>Dane testowe do projektu szkolnego.</small>
+    </div>
   </div>
 </div>
 
-<div class="toast" id="toast" role="status"></div>
+<div id="toast" class="toast" role="status"></div>
 
 <script>
-'use strict';
+"use strict";
 
 const $ = id => document.getElementById(id);
-const STORAGE = 'studio_forma_poprawione_v1';
+const STORAGE = "studio_forma_poprawione_v1";
 
-const services = [
+const defaultServices = [
   {
     id: 1,
-    name: 'Strzyżenie damskie',
+    name: "Strzyżenie damskie",
     price: 120,
     duration: 60,
-    desc: 'Profesjonalne strzyżenie i stylizacja.',
-    image: 'https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=750&q=85'
+    desc: "Profesjonalne strzyżenie i stylizacja.",
+    image: "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=750&q=85"
   },
   {
     id: 2,
-    name: 'Strzyżenie męskie',
+    name: "Strzyżenie męskie",
     price: 70,
     duration: 30,
-    desc: 'Klasyczne i nowoczesne fryzury męskie.',
-    image: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=750&q=85'
+    desc: "Klasyczne i nowoczesne fryzury męskie.",
+    image: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=750&q=85"
   },
   {
     id: 3,
-    name: 'Koloryzacja',
+    name: "Koloryzacja",
     price: 240,
     duration: 120,
-    desc: 'Piękny kolor i naturalny blask włosów.',
-    image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=750&q=85'
+    desc: "Piękny kolor i naturalny blask włosów.",
+    image: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=750&q=85"
   },
   {
     id: 4,
-    name: 'Modelowanie',
+    name: "Modelowanie",
     price: 90,
     duration: 45,
-    desc: 'Stylizacja włosów na każdą okazję.',
-    image: 'https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=750&q=85'
+    desc: "Stylizacja włosów na każdą okazję.",
+    image: "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=750&q=85"
   },
   {
     id: 5,
-    name: 'Pielęgnacja włosów',
+    name: "Pielęgnacja włosów",
     price: 150,
     duration: 60,
-    desc: 'Regeneracja i odżywienie włosów.',
-    image: 'https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=750&q=85'
+    desc: "Regeneracja i odżywienie włosów.",
+    image: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=750&q=85"
   },
   {
     id: 6,
-    name: 'Stylizacja okolicznościowa',
+    name: "Stylizacja okolicznościowa",
     price: 180,
     duration: 90,
-    desc: 'Elegancka fryzura na wyjątkowy dzień.',
-    image: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=750&q=85'
+    desc: "Elegancka fryzura na wyjątkowy dzień.",
+    image: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=750&q=85"
   }
 ];
 
 const hours = [
-  '09:00', '10:00', '11:00', '12:00',
-  '13:00', '14:00', '15:00', '16:00', '17:00'
+  "09:00", "10:00", "11:00", "12:00",
+  "13:00", "14:00", "15:00", "16:00", "17:00"
 ];
 
 let data;
 
 try {
   data = JSON.parse(localStorage.getItem(STORAGE));
-} catch (e) {}
-
-if (!data || !Array.isArray(data.visits) ||
-    !Array.isArray(data.blocked)) {
-  data = { visits: [], blocked: [] };
+} catch (e) {
+  data = null;
 }
 
-let loggedIn =
-  sessionStorage.getItem('studio_forma_staff') === 'yes';
+if (!data || typeof data !== "object") data = {};
 
-const save = () =>
+if (!Array.isArray(data.services)) {
+  data.services = defaultServices;
+}
+
+if (!Array.isArray(data.employees)) {
+  data.employees = ["Anna", "Kasia", "Monika"];
+}
+
+if (!Array.isArray(data.visits)) {
+  data.visits = [];
+}
+
+if (!Array.isArray(data.blocked)) {
+  data.blocked = [];
+}
+
+let role = sessionStorage.getItem("studio_forma_role") || "";
+
+if (role !== "admin" && role !== "staff") {
+  role = "";
+}
+
+function save() {
   localStorage.setItem(STORAGE, JSON.stringify(data));
+}
 
-const today = () => {
+function today() {
   const d = new Date();
+
   return [
     d.getFullYear(),
-    String(d.getMonth() + 1).padStart(2, '0'),
-    String(d.getDate()).padStart(2, '0')
-  ].join('-');
-};
-
-const phone = s => String(s).replace(/\D/g, '');
-
-const safe = s =>
-  String(s ?? '').replace(/[&<>"']/g, c => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  }[c]));
-
-const money = n =>
-  Number(n).toLocaleString('pl-PL') + ' zł';
-
-function notify(message) {
-  $('toast').textContent = message;
-  $('toast').classList.add('show');
-
-  setTimeout(() => {
-    $('toast').classList.remove('show');
-  }, 3500);
+    String(d.getMonth() + 1).padStart(2, "0"),
+    String(d.getDate()).padStart(2, "0")
+  ].join("-");
 }
 
-// USŁUGI
+function phone(value) {
+  return String(value).replace(/\D/g, "");
+}
+
+function safe(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
+}
+
+function money(value) {
+  return Number(value).toLocaleString("pl-PL") + " zł";
+}
+
+function newId() {
+  return Date.now() + Math.random();
+}
+
+function notify(message) {
+  $("toast").textContent = message;
+  $("toast").classList.add("show");
+
+  setTimeout(() => {
+    $("toast").classList.remove("show");
+  }, 3000);
+}
+
+/* USŁUGI */
 
 function renderServices() {
-  $('serviceGrid').innerHTML = services.map(s => `
+  $("serviceGrid").innerHTML = data.services.map(s => `
     <article class="service-card">
-      <img src="${s.image}" alt="${safe(s.name)}">
+      <img src="${safe(s.image)}" alt="${safe(s.name)}">
       <div class="service-content">
-        <span class="eyebrow">${s.duration} MINUT</span>
+        <span class="eyebrow">${safe(s.duration)} MINUT</span>
         <h3>${safe(s.name)}</h3>
         <p>${safe(s.desc)}</p>
         <div class="service-bottom">
           <strong>${money(s.price)}</strong>
-          <button class="service-button" data-service="${s.id}">
+          <button class="service-button"
+                  data-service="${s.id}">
             Wybierz →
           </button>
         </div>
       </div>
     </article>
-  `).join('');
+  `).join("");
 
-  $('service').innerHTML = services.map(s => `
+  const oldValue = $("service").value;
+
+  $("service").innerHTML = data.services.map(s => `
     <option value="${s.id}">
       ${safe(s.name)} — ${money(s.price)}
     </option>
-  `).join('');
+  `).join("");
 
-  document.querySelectorAll('[data-service]').forEach(b => {
-    b.addEventListener('click', () => {
-      $('service').value = b.dataset.service;
+  if (data.services.some(s => String(s.id) === oldValue)) {
+    $("service").value = oldValue;
+  }
+
+  document.querySelectorAll("[data-service]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      $("service").value = btn.dataset.service;
       updateSummary();
-      $('rezerwacja').scrollIntoView({ behavior: 'smooth' });
+      $("rezerwacja").scrollIntoView({ behavior: "smooth" });
     });
   });
+
+  updateSummary();
 }
 
-// TERMINY
+/* PRACOWNICY */
+
+function renderEmployeeSelects() {
+  const oldEmployee = $("employee").value;
+
+  const options = data.employees.map(name => `
+    <option value="${safe(name)}">${safe(name)}</option>
+  `).join("");
+
+  $("employee").innerHTML = options;
+  $("blockEmployee").innerHTML = options;
+
+  if (data.employees.includes(oldEmployee)) {
+    $("employee").value = oldEmployee;
+  }
+
+  refreshTimes();
+}
+
+/* TERMINY */
 
 function slotTaken(date, time, employee) {
   return data.visits.some(v =>
     v.date === date &&
     v.time === time &&
     v.employee === employee &&
-    v.status === 'Aktywna'
+    v.status === "Aktywna"
   );
 }
 
@@ -478,319 +680,328 @@ function slotBlocked(date, time, employee) {
 }
 
 function refreshTimes() {
-  const date = $('date').value;
-  const employee = $('employee').value;
+  const date = $("date").value;
+  const employee = $("employee").value;
 
   const free = hours.filter(time =>
     date &&
-    new Date(date + 'T' + time + ':00') > new Date() &&
+    employee &&
+    new Date(date + "T" + time + ":00") > new Date() &&
     !slotTaken(date, time, employee) &&
     !slotBlocked(date, time, employee)
   );
 
-  $('time').innerHTML = free.length
-    ? free.map(t => `<option value="${t}">${t}</option>`).join('')
+  $("time").innerHTML = free.length
+    ? free.map(t => `<option value="${t}">${t}</option>`).join("")
     : '<option value="">Brak wolnych godzin</option>';
 
   updateSummary();
 }
 
 function updateSummary() {
-  const s = services.find(
-    x => x.id === Number($('service').value)
+  const service = data.services.find(
+    s => String(s.id) === $("service").value
   );
 
-  $('sumService').textContent = s ? s.name : '—';
-  $('sumPrice').textContent = s ? money(s.price) : '—';
+  $("sumService").textContent = service ? service.name : "—";
+  $("sumPrice").textContent = service ? money(service.price) : "—";
 
-  $('sumDate').textContent =
-    $('date').value && $('time').value
-      ? $('date').value + ' · ' + $('time').value
-      : 'Wybierz termin';
+  $("sumDate").textContent =
+    $("date").value && $("time").value
+      ? $("date").value + " · " + $("time").value
+      : "Wybierz termin";
 }
 
-// REZERWACJA
+/* REZERWACJA */
 
-$('bookingForm').addEventListener('submit', e => {
+$("bookingForm").addEventListener("submit", e => {
   e.preventDefault();
 
-  const s = services.find(
-    x => x.id === Number($('service').value)
+  const service = data.services.find(
+    s => String(s.id) === $("service").value
   );
 
-  const date = $('date').value;
-  const time = $('time').value;
-  const employee = $('employee').value;
-  const number = phone($('phone').value);
+  const date = $("date").value;
+  const time = $("time").value;
+  const employee = $("employee").value;
+  const number = phone($("phone").value);
+  const name = $("client").value.trim();
 
   if (
-    !s ||
+    !service ||
+    !data.employees.includes(employee) ||
     !time ||
+    name.length < 3 ||
     number.length < 9 ||
-    new Date(date + 'T' + time + ':00') <= new Date() ||
+    new Date(date + "T" + time + ":00") <= new Date() ||
     slotTaken(date, time, employee) ||
     slotBlocked(date, time, employee)
   ) {
-    notify('Sprawdź dane i wybierz wolny termin.');
+    notify("Sprawdź dane i wybierz wolny termin.");
     refreshTimes();
     return;
   }
 
   data.visits.push({
-    id: Date.now(),
-    name: $('client').value.trim(),
+    id: newId(),
+    name,
     phone: number,
-    service: s.name,
-    price: s.price,
+    service: service.name,
+    price: service.price,
     date,
     time,
     employee,
-    status: 'Aktywna'
+    status: "Aktywna"
   });
 
   save();
 
-  $('lookup').value = $('phone').value;
-  $('bookingForm').reset();
-  $('date').value = today();
+  $("lookup").value = $("phone").value;
+  $("bookingForm").reset();
+  $("date").value = today();
 
-  refreshTimes();
+  renderEmployeeSelects();
   renderMyVisits();
-  renderStaff();
+  renderPanels();
 
-  notify('Wizyta została potwierdzona!');
+  notify("Wizyta została potwierdzona!");
 
-  $('moje-wizyty').scrollIntoView({
-    behavior: 'smooth'
+  $("moje-wizyty").scrollIntoView({
+    behavior: "smooth"
   });
 });
 
-// MOJE WIZYTY
+/* MOJE WIZYTY */
 
 function renderMyVisits() {
-  const number = phone($('lookup').value);
+  const number = phone($("lookup").value);
 
   if (number.length < 9) {
-    $('myVisits').innerHTML = 'Wpisz poprawny numer telefonu.';
+    $("myVisits").textContent = "Wpisz poprawny numer telefonu.";
     return;
   }
 
-  const found = data.visits
-    .filter(v => v.phone === number)
-    .sort((a, b) => b.id - a.id);
+  const visits = data.visits.filter(v => v.phone === number);
 
-  $('myVisits').innerHTML = found.length
-    ? found.map(v => `
-        <div class="visit">
-          <div>
-            <strong>${safe(v.service)}</strong>
-            <p>
-              ${safe(v.date)} · ${safe(v.time)} ·
-              ${safe(v.employee)} · ${money(v.price)}
-            </p>
-            <span class="pill">${safe(v.status)}</span>
-          </div>
-          ${v.status === 'Aktywna'
-            ? `<button class="outline" data-cancel="${v.id}">
-                 Anuluj
-               </button>`
-            : ''}
+  $("myVisits").innerHTML = visits.length
+    ? visits.map(v => `
+      <div class="visit">
+        <div>
+          <strong>${safe(v.service)}</strong>
+          <p>
+            ${safe(v.date)} · ${safe(v.time)} ·
+            ${safe(v.employee)} · ${money(v.price)}
+          </p>
+          <span class="pill">${safe(v.status)}</span>
         </div>
-      `).join('')
-    : 'Brak wizyt dla tego numeru.';
-
-  document.querySelectorAll('[data-cancel]').forEach(b => {
-    b.addEventListener('click', () => {
-      cancelVisit(Number(b.dataset.cancel));
-    });
-  });
+        ${v.status === "Aktywna" ? `
+          <button class="outline" data-cancel="${v.id}">
+            Anuluj
+          </button>
+        ` : ""}
+      </div>
+    `).join("")
+    : "Brak wizyt dla tego numeru.";
 }
 
 function cancelVisit(id) {
-  const v = data.visits.find(x => x.id === id);
+  const visit = data.visits.find(v => v.id === id);
 
-  if (
-    !v ||
-    v.status !== 'Aktywna' ||
-    !confirm('Czy na pewno anulować wizytę?')
-  ) return;
+  if (!visit || visit.status !== "Aktywna") return;
 
-  v.status = 'Anulowana';
+  if (!confirm("Czy na pewno anulować wizytę?")) return;
+
+  visit.status = "Anulowana";
   save();
 
   renderMyVisits();
   refreshTimes();
-  renderStaff();
+  renderPanels();
 
-  notify('Wizyta została anulowana.');
+  notify("Wizyta została anulowana.");
 }
 
-// LOGOWANIE
+$("myVisits").addEventListener("click", e => {
+  const btn = e.target.closest("[data-cancel]");
+  if (btn) cancelVisit(Number(btn.dataset.cancel));
+});
 
-function showLogin() {
-  if (loggedIn) {
-    showStaff();
-    return;
-  }
+$("findVisits").addEventListener("click", renderMyVisits);
 
-  $('loginError').hidden = true;
-  $('loginModal').hidden = false;
-  $('username').focus();
+/* LOGOWANIE */
+
+function openLogin() {
+  $("loginError").hidden = true;
+  $("loginModal").hidden = false;
+  $("username").focus();
 }
 
 function closeLogin() {
-  $('loginModal').hidden = true;
+  $("loginModal").hidden = true;
 }
 
-function showStaff() {
-  if (!loggedIn) return;
+function showPanel() {
+  $("staffPanel").hidden = role !== "staff";
+  $("adminPanel").hidden = role !== "admin";
 
-  $('staffPanel').hidden = false;
-  renderStaff();
+  renderPanels();
 
-  $('staffPanel').scrollIntoView({
-    behavior: 'smooth'
-  });
+  if (role === "staff") {
+    $("staffPanel").scrollIntoView({ behavior: "smooth" });
+  }
+
+  if (role === "admin") {
+    $("adminPanel").scrollIntoView({ behavior: "smooth" });
+  }
 }
 
-$('openLogin').addEventListener('click', showLogin);
-$('closeLogin').addEventListener('click', closeLogin);
+$("openLogin").addEventListener("click", openLogin);
+$("closeLogin").addEventListener("click", closeLogin);
 
-$('loginModal').addEventListener('click', e => {
-  if (e.target === $('loginModal')) closeLogin();
+$("togglePassword").addEventListener("click", () => {
+  const input = $("password");
+
+  input.type = input.type === "password" ? "text" : "password";
 });
 
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeLogin();
+$("loginModal").addEventListener("click", e => {
+  if (e.target === $("loginModal")) closeLogin();
 });
 
-$('loginForm').addEventListener('submit', e => {
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeLogin();
+});
+
+$("loginForm").addEventListener("submit", e => {
   e.preventDefault();
 
-  if (
-    $('username').value.trim() === 'pracownik' &&
-    $('password').value === 'Studio2026!'
+  const login = $("username").value.trim();
+  const password = $("password").value;
+
+  if (login === "admin" && password === "Admin2026!") {
+    role = "admin";
+  } else if (
+    login === "pracownik" &&
+    password === "Studio2026!"
   ) {
-    loggedIn = true;
-
-    sessionStorage.setItem('studio_forma_staff', 'yes');
-
-    $('password').value = '';
-    closeLogin();
-    showStaff();
-
-    notify('Zalogowano pomyślnie.');
+    role = "staff";
   } else {
-    $('loginError').hidden = false;
-  }
-});
-
-$('logout').addEventListener('click', () => {
-  loggedIn = false;
-  sessionStorage.removeItem('studio_forma_staff');
-
-  $('staffPanel').hidden = true;
-
-  window.scrollTo({
-    top: 0,
-    behavior: 'smooth'
-  });
-
-  notify('Wylogowano pracownika.');
-});
-
-// PANEL PRACOWNIKA
-
-function renderStaff() {
-  if (!loggedIn) return;
-
-  const active = data.visits.filter(
-    v => v.status === 'Aktywna'
-  );
-
-  $('countActive').textContent = active.length;
-
-  $('countClients').textContent =
-    new Set(active.map(v => v.phone)).size;
-
-  $('countToday').textContent =
-    active.filter(v => v.date === today()).length;
-
-  $('countCancelled').textContent =
-    data.visits.length - active.length;
-
-  $('totalValue').textContent = money(
-    active.reduce((sum, v) => sum + Number(v.price), 0)
-  );
-
-  $('staffVisits').innerHTML = active.length
-    ? [...active]
-        .sort((a, b) =>
-          (a.date + a.time).localeCompare(b.date + b.time)
-        )
-        .map(v => `
-          <div class="visit">
-            <div>
-              <strong>${safe(v.name)}</strong>
-              <p>${safe(v.service)} · ${safe(v.employee)}</p>
-              <p>
-                ${safe(v.date)} · ${safe(v.time)} ·
-                tel. ${safe(v.phone)}
-              </p>
-            </div>
-            <span class="pill">Umówiona</span>
-          </div>
-        `).join('')
-    : 'Brak aktywnych rezerwacji.';
-
-  $('blockedList').innerHTML = data.blocked.length
-    ? data.blocked.map(b => `
-        <div class="visit">
-          <div>
-            <strong>${safe(b.employee)}</strong>
-            <p>${safe(b.date)} · ${safe(b.time)}</p>
-          </div>
-          <span class="pill">Zablokowany</span>
-        </div>
-      `).join('')
-    : 'Brak zablokowanych terminów.';
-}
-
-// BLOKOWANIE TERMINÓW
-
-$('toggleBlock').addEventListener('click', () => {
-  if (!loggedIn) return;
-
-  const date = $('blockDate').value;
-  const time = $('blockTime').value;
-  const employee = $('blockEmployee').value;
-
-  if (
-    !date ||
-    !time ||
-    new Date(date + 'T' + time + ':00') <= new Date()
-  ) {
-    notify('Wybierz przyszły termin.');
+    $("loginError").hidden = false;
     return;
   }
 
-  const i = data.blocked.findIndex(b =>
+  sessionStorage.setItem("studio_forma_role", role);
+
+  $("password").value = "";
+  $("loginError").hidden = true;
+
+  closeLogin();
+  showPanel();
+
+  notify("Zalogowano pomyślnie!");
+});
+
+function logout() {
+  role = "";
+  sessionStorage.removeItem("studio_forma_role");
+
+  $("staffPanel").hidden = true;
+  $("adminPanel").hidden = true;
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  notify("Wylogowano.");
+}
+
+$("logoutStaff").addEventListener("click", logout);
+$("logoutAdmin").addEventListener("click", logout);
+
+/* PANEL PRACOWNIKA */
+
+function renderStaff() {
+  if (role !== "staff") return;
+
+  const active = data.visits.filter(
+    v => v.status === "Aktywna"
+  );
+
+  $("countActive").textContent = active.length;
+
+  $("countClients").textContent =
+    new Set(active.map(v => v.phone)).size;
+
+  $("countToday").textContent =
+    active.filter(v => v.date === today()).length;
+
+  $("countCancelled").textContent =
+    data.visits.filter(v => v.status === "Anulowana").length;
+
+  $("totalValue").textContent = money(
+    active.reduce((sum, v) => sum + Number(v.price), 0)
+  );
+
+  $("staffVisits").innerHTML = active.length
+    ? active.map(v => `
+      <div class="visit">
+        <div>
+          <strong>${safe(v.name)}</strong>
+          <p>${safe(v.service)} · ${safe(v.employee)}</p>
+          <p>
+            ${safe(v.date)} · ${safe(v.time)} ·
+            tel. ${safe(v.phone)}
+          </p>
+        </div>
+        <span class="pill">Umówiona</span>
+      </div>
+    `).join("")
+    : "Brak aktywnych rezerwacji.";
+
+  $("blockedList").innerHTML = data.blocked.length
+    ? data.blocked.map(b => `
+      <div class="visit">
+        <div>
+          <strong>${safe(b.employee)}</strong>
+          <p>${safe(b.date)} · ${safe(b.time)}</p>
+        </div>
+        <span class="pill">Zablokowany</span>
+      </div>
+    `).join("")
+    : "Brak zablokowanych terminów.";
+}
+
+$("toggleBlock").addEventListener("click", () => {
+  if (role !== "staff") return;
+
+  const date = $("blockDate").value;
+  const time = $("blockTime").value;
+  const employee = $("blockEmployee").value;
+
+  if (
+    !employee ||
+    !date ||
+    !time ||
+    new Date(date + "T" + time + ":00") <= new Date()
+  ) {
+    notify("Wybierz przyszły termin.");
+    return;
+  }
+
+  const index = data.blocked.findIndex(b =>
     b.date === date &&
     b.time === time &&
     b.employee === employee
   );
 
-  if (i >= 0) {
-    data.blocked.splice(i, 1);
-    notify('Termin odblokowany.');
+  if (index >= 0) {
+    data.blocked.splice(index, 1);
+    notify("Termin odblokowany.");
   } else {
     if (slotTaken(date, time, employee)) {
-      notify('Na ten termin jest już rezerwacja.');
+      notify("Na ten termin jest już rezerwacja.");
       return;
     }
 
     data.blocked.push({ date, time, employee });
-    notify('Termin zablokowany.');
+    notify("Termin zablokowany.");
   }
 
   save();
@@ -798,36 +1009,290 @@ $('toggleBlock').addEventListener('click', () => {
   renderStaff();
 });
 
-// URUCHOMIENIE STRONY
+/* PANEL ADMINISTRATORA */
 
-$('findVisits').addEventListener('click', renderMyVisits);
+function renderAdmin() {
+  if (role !== "admin") return;
 
-$('lookup').addEventListener('keydown', e => {
-  if (e.key === 'Enter') renderMyVisits();
+  const active = data.visits.filter(
+    v => v.status === "Aktywna"
+  );
+
+  $("adminEmployeesCount").textContent = data.employees.length;
+  $("adminServicesCount").textContent = data.services.length;
+  $("adminVisitsCount").textContent = active.length;
+
+  $("adminRevenue").textContent = money(
+    active.reduce((sum, v) => sum + Number(v.price), 0)
+  );
+
+  $("adminEmployeeList").innerHTML = data.employees.map(
+    (name, index) => `
+      <div class="manage-item">
+        <strong>${safe(name)}</strong>
+        <button class="outline danger"
+                data-remove-employee="${index}">
+          Usuń
+        </button>
+      </div>
+    `
+  ).join("");
+
+  $("adminServiceList").innerHTML = data.services.map(s => `
+    <div class="manage-item service-manage">
+      <div>
+        <strong>${safe(s.name)}</strong>
+        <small>${safe(s.duration)} min</small>
+      </div>
+
+      <div class="manage-actions">
+        <label>
+          Cena (zł)
+          <input type="number" min="1" max="10000"
+                 value="${Number(s.price)}"
+                 data-price="${s.id}">
+        </label>
+
+        <button class="outline" data-save-price="${s.id}">
+          Zapisz cenę
+        </button>
+
+        <button class="outline danger"
+                data-remove-service="${s.id}">
+          Usuń
+        </button>
+      </div>
+    </div>
+  `).join("");
+
+  $("adminVisits").innerHTML = data.visits.length
+    ? data.visits.map(v => `
+      <div class="visit">
+        <div>
+          <strong>${safe(v.name)}</strong>
+          <p>
+            ${safe(v.service)} · ${safe(v.employee)} ·
+            ${money(v.price)}
+          </p>
+          <p>
+            ${safe(v.date)} · ${safe(v.time)} ·
+            tel. ${safe(v.phone)}
+          </p>
+          <span class="pill">${safe(v.status)}</span>
+        </div>
+
+        ${v.status === "Aktywna" ? `
+          <button class="outline" data-admin-cancel="${v.id}">
+            Anuluj wizytę
+          </button>
+        ` : ""}
+      </div>
+    `).join("")
+    : "Brak rezerwacji.";
+}
+
+function renderPanels() {
+  renderStaff();
+  renderAdmin();
+}
+
+/* DODAWANIE PRACOWNIKA */
+
+$("addEmployeeForm").addEventListener("submit", e => {
+  e.preventDefault();
+  if (role !== "admin") return;
+
+  const name = $("newEmployee").value.trim();
+
+  if (name.length < 2) {
+    notify("Podaj poprawne imię.");
+    return;
+  }
+
+  if (data.employees.some(
+    x => x.toLowerCase() === name.toLowerCase()
+  )) {
+    notify("Ten pracownik już istnieje.");
+    return;
+  }
+
+  data.employees.push(name);
+  save();
+
+  $("addEmployeeForm").reset();
+  renderEmployeeSelects();
+  renderAdmin();
+
+  notify("Dodano pracownika.");
 });
 
-$('date').addEventListener('change', refreshTimes);
-$('employee').addEventListener('change', refreshTimes);
-$('service').addEventListener('change', updateSummary);
-$('time').addEventListener('change', updateSummary);
+/* USUWANIE PRACOWNIKA */
 
-$('date').min = today();
-$('date').value = today();
+$("adminEmployeeList").addEventListener("click", e => {
+  if (role !== "admin") return;
 
-$('blockDate').min = today();
-$('blockDate').value = today();
+  const btn = e.target.closest("[data-remove-employee]");
+  if (!btn) return;
 
-$('blockTime').innerHTML = hours
-  .map(h => `<option>${h}</option>`)
-  .join('');
+  const index = Number(btn.dataset.removeEmployee);
+  const name = data.employees[index];
+
+  if (!name || !confirm("Usunąć pracownika " + name + "?")) {
+    return;
+  }
+
+  data.employees.splice(index, 1);
+
+  data.blocked = data.blocked.filter(
+    b => b.employee !== name
+  );
+
+  save();
+  renderEmployeeSelects();
+  renderAdmin();
+
+  notify("Usunięto pracownika.");
+});
+
+/* DODAWANIE USŁUGI */
+
+$("addServiceForm").addEventListener("submit", e => {
+  e.preventDefault();
+  if (role !== "admin") return;
+
+  const name = $("newServiceName").value.trim();
+  const price = Number($("newServicePrice").value);
+  const duration = Number($("newServiceDuration").value);
+  const desc = $("newServiceDesc").value.trim();
+
+  if (
+    name.length < 2 ||
+    !Number.isFinite(price) ||
+    price < 1 ||
+    !Number.isFinite(duration) ||
+    duration < 15
+  ) {
+    notify("Sprawdź dane usługi.");
+    return;
+  }
+
+  data.services.push({
+    id: newId(),
+    name,
+    price,
+    duration,
+    desc: desc || "Profesjonalna usługa fryzjerska.",
+    image: "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=750&q=85"
+  });
+
+  save();
+  $("addServiceForm").reset();
+  $("newServiceDuration").value = 60;
+
+  renderServices();
+  renderAdmin();
+
+  notify("Dodano nową usługę.");
+});
+
+/* ZMIANA CEN I USUWANIE USŁUG */
+
+$("adminServiceList").addEventListener("click", e => {
+  if (role !== "admin") return;
+
+  const saveBtn = e.target.closest("[data-save-price]");
+
+  if (saveBtn) {
+    const id = Number(saveBtn.dataset.savePrice);
+    const service = data.services.find(s => s.id === id);
+    const input = document.querySelector(
+      `[data-price="${id}"]`
+    );
+
+    if (!service || !input) return;
+
+    const price = Number(input.value);
+
+    if (!Number.isFinite(price) || price < 1) {
+      notify("Podaj poprawną cenę.");
+      return;
+    }
+
+    service.price = price;
+    save();
+
+    renderServices();
+    renderAdmin();
+
+    notify("Cena została zmieniona.");
+    return;
+  }
+
+  const removeBtn = e.target.closest("[data-remove-service]");
+
+  if (removeBtn) {
+    const id = Number(removeBtn.dataset.removeService);
+    const service = data.services.find(s => s.id === id);
+
+    if (!service) return;
+
+    if (!confirm("Usunąć usługę " + service.name + "?")) {
+      return;
+    }
+
+    data.services = data.services.filter(s => s.id !== id);
+
+    save();
+    renderServices();
+    renderAdmin();
+
+    notify("Usługa została usunięta.");
+  }
+});
+
+/* ANULOWANIE WIZYTY PRZEZ ADMINA */
+
+$("adminVisits").addEventListener("click", e => {
+  if (role !== "admin") return;
+
+  const btn = e.target.closest("[data-admin-cancel]");
+
+  if (btn) {
+    cancelVisit(Number(btn.dataset.adminCancel));
+  }
+});
+
+/* START STRONY */
+
+$("findVisits").addEventListener("click", renderMyVisits);
+
+$("lookup").addEventListener("keydown", e => {
+  if (e.key === "Enter") renderMyVisits();
+});
+
+$("date").addEventListener("change", refreshTimes);
+$("employee").addEventListener("change", refreshTimes);
+$("service").addEventListener("change", updateSummary);
+$("time").addEventListener("change", updateSummary);
+
+$("date").min = today();
+$("date").value = today();
+
+$("blockDate").min = today();
+$("blockDate").value = today();
+
+$("blockTime").innerHTML = hours.map(
+  h => `<option value="${h}">${h}</option>`
+).join("");
 
 renderServices();
-refreshTimes();
+renderEmployeeSelects();
 
-if (loggedIn) {
-  $('staffPanel').hidden = false;
-  renderStaff();
-}
+$("staffPanel").hidden = role !== "staff";
+$("adminPanel").hidden = role !== "admin";
+
+renderPanels();
+
 </script>
 
 </body>
