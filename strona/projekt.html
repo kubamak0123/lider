@@ -31,14 +31,17 @@
     <div class="hero-copy">
       <span class="eyebrow">SALON FRYZJERSKI STUDIO FORMA</span>
       <h1>Twoje włosy.<br><em>Twoja chwila.</em></h1>
+
       <p>
         Profesjonalne usługi fryzjerskie, przyjazna atmosfera
         i wygodne rezerwacje online. Zadbaj o swój styl razem z nami.
       </p>
+
       <div class="hero-actions">
         <a class="button" href="#rezerwacja">Umów wizytę ↗</a>
         <a class="text-link" href="#uslugi">Poznaj usługi →</a>
       </div>
+
       <div class="hero-note">
         ✦ Profesjonalna pielęgnacja &nbsp; ✦ Rezerwacje online
       </div>
@@ -49,6 +52,7 @@
         src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=85"
         alt="Salon fryzjerski"
       >
+
       <div class="photo-caption">
         <span>✦ STUDIO FORMA</span>
         <strong>Piękno zaczyna się tutaj.</strong>
@@ -74,6 +78,7 @@
       <h2>Nasze usługi</h2>
       <p>Sprawdź ceny i wybierz coś dla siebie.</p>
     </div>
+
     <div id="serviceGrid" class="service-grid"></div>
   </section>
 
@@ -87,10 +92,13 @@
     <div class="booking-grid">
       <div class="card">
         <h3>Nowa rezerwacja</h3>
-        <p class="muted">Wypełnij formularz, aby zarezerwować termin.</p>
+        <p class="muted">
+          Wypełnij formularz, aby zarezerwować termin.
+        </p>
 
         <form id="bookingForm">
           <div class="form-grid">
+
             <label>
               Usługa
               <select id="service" required></select>
@@ -113,15 +121,25 @@
 
             <label>
               Imię i nazwisko
-              <input id="client" type="text" minlength="3"
-                     placeholder="Jan Kowalski" required>
+              <input
+                id="client"
+                type="text"
+                minlength="3"
+                placeholder="Jan Kowalski"
+                required
+              >
             </label>
 
             <label>
               Numer telefonu
-              <input id="phone" type="tel"
-                     placeholder="500 600 700" required>
+              <input
+                id="phone"
+                type="tel"
+                placeholder="500 600 700"
+                required
+              >
             </label>
+
           </div>
 
           <div class="summary">
@@ -129,10 +147,12 @@
               <span>Usługa</span>
               <strong id="sumService">—</strong>
             </div>
+
             <div>
               <span>Termin</span>
               <strong id="sumDate">—</strong>
             </div>
+
             <div>
               <span>Cena</span>
               <strong id="sumPrice">—</strong>
@@ -181,9 +201,11 @@
           </div>
         </div>
 
-        <img class="guide-photo"
-             src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=900&q=85"
-             alt="Wnętrze salonu">
+        <img
+          class="guide-photo"
+          src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=900&q=85"
+          alt="Wnętrze salonu"
+        >
       </aside>
     </div>
   </section>
@@ -201,8 +223,12 @@
       </label>
 
       <div class="search-row">
-        <input id="lookup" type="tel"
-               placeholder="Wpisz numer telefonu">
+        <input
+          id="lookup"
+          type="tel"
+          placeholder="Wpisz numer telefonu"
+        >
+
         <button id="findVisits" class="button" type="button">
           Pokaż wizyty
         </button>
@@ -220,13 +246,17 @@
 
 <section id="staffPanel" class="staff-section" hidden>
   <div class="container">
+
     <div class="staff-heading">
       <div>
         <span class="eyebrow">04 / PANEL PRACOWNIKA</span>
         <h2>Panel pracownika</h2>
         <p>Sprawdź klientów i zarządzaj terminami.</p>
       </div>
-      <button id="logoutStaff" class="outline">Wyloguj się</button>
+
+      <button id="logoutStaff" class="outline" type="button">
+        Wyloguj się
+      </button>
     </div>
 
     <div class="stats">
@@ -234,14 +264,17 @@
         <span>Aktywne rezerwacje</span>
         <strong id="countActive">0</strong>
       </div>
+
       <div class="stat">
         <span>Umówieni klienci</span>
         <strong id="countClients">0</strong>
       </div>
+
       <div class="stat">
         <span>Wizyty dzisiaj</span>
         <strong id="countToday">0</strong>
       </div>
+
       <div class="stat">
         <span>Anulowane wizyty</span>
         <strong id="countCancelled">0</strong>
@@ -250,30 +283,41 @@
 
     <div class="card staff-card">
       <h3>Lista umówionych klientów</h3>
-      <div id="staffVisits" class="empty">Brak rezerwacji.</div>
+      <div id="staffVisits" class="empty">
+        Brak rezerwacji.
+      </div>
     </div>
 
     <div class="card staff-card">
       <h3>Blokowanie terminów</h3>
+
       <div class="form-grid">
         <label>
           Pracownik
           <select id="blockEmployee"></select>
         </label>
+
         <label>
           Data
           <input id="blockDate" type="date">
         </label>
+
         <label>
           Godzina
           <select id="blockTime"></select>
         </label>
+
         <div class="button-field">
-          <button id="toggleBlock" class="button full">
+          <button
+            id="toggleBlock"
+            class="button full"
+            type="button"
+          >
             Zmień dostępność
           </button>
         </div>
       </div>
+
       <div id="blockedList" class="empty">
         Brak zablokowanych terminów.
       </div>
@@ -283,6 +327,7 @@
       <h3>Wartość aktywnych rezerwacji</h3>
       <div id="totalValue" class="report">0 zł</div>
     </div>
+
   </div>
 </section>
 
@@ -290,13 +335,19 @@
 
 <section id="adminPanel" class="staff-section" hidden>
   <div class="container">
+
     <div class="staff-heading">
       <div>
         <span class="eyebrow">05 / ADMINISTRATOR</span>
         <h2>Panel administratora</h2>
-        <p>Zarządzaj pracownikami, usługami i rezerwacjami.</p>
+        <p>
+          Zarządzaj pracownikami, usługami i rezerwacjami.
+        </p>
       </div>
-      <button id="logoutAdmin" class="outline">Wyloguj się</button>
+
+      <button id="logoutAdmin" class="outline" type="button">
+        Wyloguj się
+      </button>
     </div>
 
     <div class="stats">
@@ -304,17 +355,22 @@
         <span>Pracownicy</span>
         <strong id="adminEmployeesCount">0</strong>
       </div>
+
       <div class="stat">
         <span>Usługi</span>
         <strong id="adminServicesCount">0</strong>
       </div>
+
       <div class="stat">
         <span>Aktywne wizyty</span>
         <strong id="adminVisitsCount">0</strong>
       </div>
+
       <div class="stat">
         <span>Wartość rezerwacji</span>
-        <strong id="adminRevenue" class="stat-money">0 zł</strong>
+        <strong id="adminRevenue" class="stat-money">
+          0 zł
+        </strong>
       </div>
     </div>
 
@@ -322,13 +378,19 @@
 
       <div class="card staff-card">
         <h3>Pracownicy</h3>
+
         <p class="muted">
           Dodawaj i usuwaj fryzjerów dostępnych przy rezerwacji.
         </p>
 
         <form id="addEmployeeForm" class="inline-form">
-          <input id="newEmployee" type="text"
-                 placeholder="Imię pracownika" required>
+          <input
+            id="newEmployee"
+            type="text"
+            placeholder="Imię pracownika"
+            required
+          >
+
           <button class="button" type="submit">
             + Dodaj
           </button>
@@ -339,33 +401,55 @@
 
       <div class="card staff-card">
         <h3>Usługi i ceny</h3>
+
         <p class="muted">
           Dodaj nową usługę, zmień cenę lub usuń usługę.
         </p>
 
-        <form id="addServiceForm" class="admin-service-form">
+        <form
+          id="addServiceForm"
+          class="admin-service-form"
+        >
           <label>
             Nazwa usługi
-            <input id="newServiceName" type="text"
-                   placeholder="Np. Tonowanie" required>
+            <input
+              id="newServiceName"
+              type="text"
+              placeholder="Np. Tonowanie"
+              required
+            >
           </label>
 
           <label>
             Cena (zł)
-            <input id="newServicePrice" type="number"
-                   min="1" max="10000" required>
+            <input
+              id="newServicePrice"
+              type="number"
+              min="1"
+              max="10000"
+              required
+            >
           </label>
 
           <label>
             Czas (minuty)
-            <input id="newServiceDuration" type="number"
-                   min="15" max="480" value="60" required>
+            <input
+              id="newServiceDuration"
+              type="number"
+              min="15"
+              max="480"
+              value="60"
+              required
+            >
           </label>
 
           <label>
             Opis usługi
-            <input id="newServiceDesc" type="text"
-                   placeholder="Krótki opis">
+            <input
+              id="newServiceDesc"
+              type="text"
+              placeholder="Krótki opis"
+            >
           </label>
 
           <button class="button full" type="submit">
@@ -375,15 +459,19 @@
 
         <div id="adminServiceList"></div>
       </div>
+
     </div>
 
     <div class="card staff-card">
       <h3>Wszystkie rezerwacje</h3>
+
       <p class="muted">
         Administrator może przeglądać i anulować wizyty.
       </p>
+
       <div id="adminVisits"></div>
     </div>
+
   </div>
 </section>
 
@@ -393,7 +481,10 @@
       <strong>studio forma.</strong>
       <p>Hair & Beauty Studio</p>
     </div>
-    <span>© 2026 Studio Forma · Projekt demonstracyjny</span>
+
+    <span>
+      © 2026 Studio Forma · Projekt demonstracyjny
+    </span>
   </div>
 </footer>
 
@@ -401,29 +492,56 @@
 
 <div id="loginModal" class="overlay" hidden>
   <div class="login-box" role="dialog" aria-modal="true">
-    <button id="closeLogin" class="close"
-            type="button" aria-label="Zamknij">×</button>
 
-    <span class="eyebrow">STUDIO FORMA / LOGOWANIE</span>
+    <button
+      id="closeLogin"
+      class="close"
+      type="button"
+      aria-label="Zamknij"
+    >
+      ×
+    </button>
+
+    <span class="eyebrow">
+      STUDIO FORMA / LOGOWANIE
+    </span>
+
     <h2>Logowanie do panelu</h2>
+
     <p class="muted">
       Wpisz dane administratora lub pracownika.
     </p>
 
     <form id="loginForm">
+
       <label>
         Login
-        <input id="username" type="text"
-               autocomplete="username" required>
+        <input
+          id="username"
+          type="text"
+          autocomplete="username"
+          required
+        >
       </label>
 
       <label>
         Hasło
+
         <span class="password-field">
-          <input id="password" type="password"
-                 autocomplete="current-password" required>
-          <button id="togglePassword" type="button"
-                  title="Pokaż lub ukryj hasło">👁</button>
+          <input
+            id="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          >
+
+          <button
+            id="togglePassword"
+            type="button"
+            title="Pokaż lub ukryj hasło"
+          >
+            👁
+          </button>
         </span>
       </label>
 
@@ -431,7 +549,10 @@
         Nieprawidłowy login lub hasło.
       </p>
 
-      <button class="button full login-submit" type="submit">
+      <button
+        class="button full login-submit"
+        type="submit"
+      >
         🔐 Zaloguj się
       </button>
     </form>
@@ -451,8 +572,12 @@
         <p>Hasło: <b>Studio2026!</b></p>
       </div>
 
-      <small>Dane testowe do projektu szkolnego.</small>
+      <small>
+        Dane testowe do projektu szkolnego.
+        Muszą odpowiadać hasłom zapisanym w MySQL.
+      </small>
     </div>
+
   </div>
 </div>
 
@@ -461,99 +586,65 @@
 <script>
 "use strict";
 
-const $ = id => document.getElementById(id);
-const STORAGE = "studio_forma_poprawione_v1";
+// ELEMENTY STRONY
 
-const defaultServices = [
-  {
-    id: 1,
-    name: "Strzyżenie damskie",
-    price: 120,
-    duration: 60,
-    desc: "Profesjonalne strzyżenie i stylizacja.",
-    image: "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=750&q=85"
-  },
-  {
-    id: 2,
-    name: "Strzyżenie męskie",
-    price: 70,
-    duration: 30,
-    desc: "Klasyczne i nowoczesne fryzury męskie.",
-    image: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=750&q=85"
-  },
-  {
-    id: 3,
-    name: "Koloryzacja",
-    price: 240,
-    duration: 120,
-    desc: "Piękny kolor i naturalny blask włosów.",
-    image: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=750&q=85"
-  },
-  {
-    id: 4,
-    name: "Modelowanie",
-    price: 90,
-    duration: 45,
-    desc: "Stylizacja włosów na każdą okazję.",
-    image: "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=750&q=85"
-  },
-  {
-    id: 5,
-    name: "Pielęgnacja włosów",
-    price: 150,
-    duration: 60,
-    desc: "Regeneracja i odżywienie włosów.",
-    image: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=750&q=85"
-  },
-  {
-    id: 6,
-    name: "Stylizacja okolicznościowa",
-    price: 180,
-    duration: 90,
-    desc: "Elegancka fryzura na wyjątkowy dzień.",
-    image: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=750&q=85"
-  }
-];
+const $ = id => document.getElementById(id);
+
+// GODZINY PRACY
 
 const hours = [
-  "09:00", "10:00", "11:00", "12:00",
-  "13:00", "14:00", "15:00", "16:00", "17:00"
+  "09:00", "10:00", "11:00",
+  "12:00", "13:00", "14:00",
+  "15:00", "16:00", "17:00"
 ];
 
-let data;
+// ZDJĘCIA USŁUG
 
-try {
-  data = JSON.parse(localStorage.getItem(STORAGE));
-} catch (e) {
-  data = null;
+const images = [
+  "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=750&q=85",
+  "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=750&q=85",
+  "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=750&q=85",
+  "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=750&q=85",
+  "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=750&q=85",
+  "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=750&q=85"
+];
+
+const fallbackImage = images[0];
+
+// DANE POBIERANE Z MYSQL
+
+let services = [];
+let employees = [];
+let visits = [];
+let blocked = [];
+let role = "";
+let myVisits = [];
+let lookupPhone = "";
+
+// FUNKCJE POMOCNICZE
+
+function safe(value) {
+  return String(value ?? "").replace(
+    /[&<>"']/g,
+    char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[char])
+  );
 }
 
-if (!data || typeof data !== "object") data = {};
-
-if (!Array.isArray(data.services)) {
-  data.services = defaultServices;
+function money(value) {
+  return Number(value || 0).toLocaleString("pl-PL", {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2
+  }) + " zł";
 }
 
-if (!Array.isArray(data.employees)) {
-  data.employees = ["Anna", "Kasia", "Monika"];
-}
-
-if (!Array.isArray(data.visits)) {
-  data.visits = [];
-}
-
-if (!Array.isArray(data.blocked)) {
-  data.blocked = [];
-}
-
-let role = sessionStorage.getItem("studio_forma_role") || "";
-
-if (role !== "admin" && role !== "staff") {
-  role = "";
-}
-
-function save() {
-  localStorage.setItem(STORAGE, JSON.stringify(data));
+function phone(value) {
+  return String(value || "").replace(/\D/g, "");
 }
 
 function today() {
@@ -566,51 +657,204 @@ function today() {
   ].join("-");
 }
 
-function phone(value) {
-  return String(value).replace(/\D/g, "");
-}
-
-function safe(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[c]));
-}
-
-function money(value) {
-  return Number(value).toLocaleString("pl-PL") + " zł";
-}
-
-function newId() {
-  return Date.now() + Math.random();
-}
+let toastTimer;
 
 function notify(message) {
   $("toast").textContent = message;
   $("toast").classList.add("show");
 
-  setTimeout(() => {
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
     $("toast").classList.remove("show");
-  }, 3000);
+  }, 4500);
 }
 
-/* USŁUGI */
+// KOMUNIKACJA Z API.PHP
+
+async function api(action, payload) {
+  const url = "api.php?action=" + action;
+
+  const options = {
+    credentials: "same-origin",
+    cache: "no-store"
+  };
+
+  if (payload !== undefined) {
+    options.method = "POST";
+
+    options.headers = {
+      "Content-Type": "application/json"
+    };
+
+    options.body = JSON.stringify(payload);
+  }
+
+  let response;
+
+  try {
+    response = await fetch(url, options);
+  } catch (error) {
+    throw new Error(
+      "Brak połączenia z PHP. Sprawdź, czy Apache działa w XAMPP."
+    );
+  }
+
+  const text = await response.text();
+
+  let result;
+
+  try {
+    result = JSON.parse(text);
+  } catch (error) {
+    console.error("Odpowiedź PHP:", text);
+
+    throw new Error(
+      "PHP zwrócił błąd zamiast JSON. " +
+      "Sprawdź api.php i db.php. Kod HTTP: " +
+      response.status
+    );
+  }
+
+  if (!response.ok || result.error) {
+    throw new Error(
+      result.error ||
+      "Błąd serwera HTTP " + response.status
+    );
+  }
+
+  return result;
+}
+
+async function task(fn) {
+  try {
+    await fn();
+  } catch (error) {
+    console.error(error);
+
+    notify(
+      error.message || "Wystąpił nieznany błąd."
+    );
+  }
+}
+
+// ZAMIANA DANYCH MYSQL NA DANE STRONY
+
+function normaliseService(s, i) {
+  return {
+    id: Number(s.id),
+    name: s.nazwa,
+    price: Number(s.cena),
+    duration: Number(s.czas_trwania),
+    desc: s.opis || "",
+    image: s.zdjecie || images[i] || fallbackImage
+  };
+}
+
+function normaliseVisit(v) {
+  return {
+    id: Number(v.id),
+    name: v.imie_nazwisko,
+    phone: phone(v.telefon),
+    service: v.usluga,
+    price: Number(v.cena_wizyty),
+    date: String(v.data_wizyty).slice(0, 10),
+    time: String(v.godzina).slice(0, 5),
+    employee: v.pracownik,
+    status: v.status === "aktywna"
+      ? "Aktywna"
+      : "Anulowana"
+  };
+}
+
+function normaliseBlock(b) {
+  return {
+    id: Number(b.id),
+    employeeId: Number(b.pracownik_id),
+    employee: b.imie,
+    date: String(b.data_blokady).slice(0, 10),
+    time: String(b.godzina).slice(0, 5)
+  };
+}
+
+// POBIERANIE USŁUG I PRACOWNIKÓW
+
+async function loadPublic() {
+  const [ss, ee, bb] = await Promise.all([
+    api("services"),
+    api("employees"),
+    api("blocked")
+  ]);
+
+  services = (ss.services || []).map(normaliseService);
+
+  employees = (ee.employees || []).map(e => ({
+    id: Number(e.id),
+    name: [e.imie, e.nazwisko]
+      .filter(Boolean)
+      .join(" ")
+  }));
+
+  blocked = (bb.blocked || []).map(normaliseBlock);
+
+  renderServices();
+  renderEmployeeSelects();
+  renderPanels();
+}
+
+// POBIERANIE REZERWACJI
+
+async function loadVisits() {
+  if (role === "admin" || role === "pracownik") {
+    const result = await api("all_visits");
+
+    visits = (result.visits || []).map(
+      normaliseVisit
+    );
+  } else {
+    visits = [];
+  }
+
+  renderPanels();
+  refreshTimes();
+}
+
+async function refreshAll() {
+  await loadPublic();
+  await loadVisits();
+
+  if (lookupPhone) {
+    await findVisits(false);
+  }
+}
+
+// WYŚWIETLANIE USŁUG
 
 function renderServices() {
-  $("serviceGrid").innerHTML = data.services.map(s => `
+  $("serviceGrid").innerHTML = services.map(s => `
     <article class="service-card">
-      <img src="${safe(s.image)}" alt="${safe(s.name)}">
+      <img
+        src="${safe(s.image)}"
+        alt="${safe(s.name)}"
+      >
+
       <div class="service-content">
-        <span class="eyebrow">${safe(s.duration)} MINUT</span>
+        <span class="eyebrow">
+          ${s.duration} MINUT
+        </span>
+
         <h3>${safe(s.name)}</h3>
+
         <p>${safe(s.desc)}</p>
+
         <div class="service-bottom">
           <strong>${money(s.price)}</strong>
-          <button class="service-button"
-                  data-service="${s.id}">
+
+          <button
+            class="service-button"
+            data-service="${s.id}"
+            type="button"
+          >
             Wybierz →
           </button>
         </div>
@@ -618,93 +862,163 @@ function renderServices() {
     </article>
   `).join("");
 
-  const oldValue = $("service").value;
+  const old = $("service").value;
 
-  $("service").innerHTML = data.services.map(s => `
+  $("service").innerHTML = services.map(s => `
     <option value="${s.id}">
       ${safe(s.name)} — ${money(s.price)}
     </option>
   `).join("");
 
-  if (data.services.some(s => String(s.id) === oldValue)) {
-    $("service").value = oldValue;
+  if (services.some(s => String(s.id) === old)) {
+    $("service").value = old;
   }
-
-  document.querySelectorAll("[data-service]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      $("service").value = btn.dataset.service;
-      updateSummary();
-      $("rezerwacja").scrollIntoView({ behavior: "smooth" });
-    });
-  });
 
   updateSummary();
 }
 
-/* PRACOWNICY */
+// WYBÓR USŁUGI Z KARTY
+
+$("serviceGrid").addEventListener("click", e => {
+  const button = e.target.closest("[data-service]");
+
+  if (!button) return;
+
+  $("service").value = button.dataset.service;
+
+  refreshTimes();
+
+  $("rezerwacja").scrollIntoView({
+    behavior: "smooth"
+  });
+});
+
+// WYŚWIETLANIE PRACOWNIKÓW
 
 function renderEmployeeSelects() {
-  const oldEmployee = $("employee").value;
+  const old = $("employee").value;
+  const oldBlock = $("blockEmployee").value;
 
-  const options = data.employees.map(name => `
-    <option value="${safe(name)}">${safe(name)}</option>
+  const options = employees.map(e => `
+    <option value="${e.id}">
+      ${safe(e.name)}
+    </option>
   `).join("");
 
   $("employee").innerHTML = options;
   $("blockEmployee").innerHTML = options;
 
-  if (data.employees.includes(oldEmployee)) {
-    $("employee").value = oldEmployee;
+  if (employees.some(e => String(e.id) === old)) {
+    $("employee").value = old;
+  }
+
+  if (employees.some(e => String(e.id) === oldBlock)) {
+    $("blockEmployee").value = oldBlock;
   }
 
   refreshTimes();
 }
 
-/* TERMINY */
+// SPRAWDZANIE ZAJĘTYCH GODZIN
 
-function slotTaken(date, time, employee) {
-  return data.visits.some(v =>
-    v.date === date &&
-    v.time === time &&
-    v.employee === employee &&
-    v.status === "Aktywna"
+function overlap(a, ad, b, bd) {
+  const mins = t =>
+    Number(t.slice(0, 2)) * 60 +
+    Number(t.slice(3, 5));
+
+  return (
+    mins(a) < mins(b) + bd &&
+    mins(b) < mins(a) + ad
   );
 }
 
-function slotBlocked(date, time, employee) {
-  return data.blocked.some(b =>
+function slotBlocked(date, time, employeeId, duration) {
+  return blocked.some(b =>
     b.date === date &&
-    b.time === time &&
-    b.employee === employee
+    b.employeeId === Number(employeeId) &&
+    overlap(time, duration, b.time, 60)
   );
 }
+
+function slotTaken(date, time, employeeId, duration) {
+  const employee = employees.find(
+    e => e.id === Number(employeeId)
+  );
+
+  return visits.some(v =>
+    v.status === "Aktywna" &&
+    v.date === date &&
+    v.employee === employee?.name &&
+    overlap(
+      time,
+      duration,
+      v.time,
+      services.find(
+        s => s.name === v.service
+      )?.duration || 60
+    )
+  );
+}
+
+// WOLNE GODZINY
 
 function refreshTimes() {
   const date = $("date").value;
-  const employee = $("employee").value;
+  const employeeId = $("employee").value;
+
+  const service = services.find(
+    s => String(s.id) === $("service").value
+  );
+
+  const duration = service?.duration || 60;
+  const old = $("time").value;
 
   const free = hours.filter(time =>
     date &&
-    employee &&
+    employeeId &&
     new Date(date + "T" + time + ":00") > new Date() &&
-    !slotTaken(date, time, employee) &&
-    !slotBlocked(date, time, employee)
+    Number(time.slice(0, 2)) * 60 + duration <= 1080 &&
+    !slotBlocked(
+      date,
+      time,
+      employeeId,
+      duration
+    ) &&
+    !slotTaken(
+      date,
+      time,
+      employeeId,
+      duration
+    )
   );
 
   $("time").innerHTML = free.length
-    ? free.map(t => `<option value="${t}">${t}</option>`).join("")
+    ? free.map(time => `
+        <option value="${time}">
+          ${time}
+        </option>
+      `).join("")
     : '<option value="">Brak wolnych godzin</option>';
+
+  if (free.includes(old)) {
+    $("time").value = old;
+  }
 
   updateSummary();
 }
 
+// PODSUMOWANIE REZERWACJI
+
 function updateSummary() {
-  const service = data.services.find(
+  const service = services.find(
     s => String(s.id) === $("service").value
   );
 
-  $("sumService").textContent = service ? service.name : "—";
-  $("sumPrice").textContent = service ? money(service.price) : "—";
+  $("sumService").textContent =
+    service?.name || "—";
+
+  $("sumPrice").textContent =
+    service ? money(service.price) : "—";
 
   $("sumDate").textContent =
     $("date").value && $("time").value
@@ -712,127 +1026,161 @@ function updateSummary() {
       : "Wybierz termin";
 }
 
-/* REZERWACJA */
+// DODAWANIE REZERWACJI DO MYSQL
 
 $("bookingForm").addEventListener("submit", e => {
   e.preventDefault();
 
-  const service = data.services.find(
-    s => String(s.id) === $("service").value
-  );
+  task(async () => {
+    const service = services.find(
+      s => String(s.id) === $("service").value
+    );
 
-  const date = $("date").value;
-  const time = $("time").value;
-  const employee = $("employee").value;
-  const number = phone($("phone").value);
-  const name = $("client").value.trim();
+    const employeeId = Number($("employee").value);
+    const date = $("date").value;
+    const time = $("time").value;
+    const name = $("client").value.trim();
+    const number = phone($("phone").value);
 
-  if (
-    !service ||
-    !data.employees.includes(employee) ||
-    !time ||
-    name.length < 3 ||
-    number.length < 9 ||
-    new Date(date + "T" + time + ":00") <= new Date() ||
-    slotTaken(date, time, employee) ||
-    slotBlocked(date, time, employee)
-  ) {
-    notify("Sprawdź dane i wybierz wolny termin.");
-    refreshTimes();
-    return;
-  }
+    if (
+      !service ||
+      !employeeId ||
+      !date ||
+      !time ||
+      name.length < 3 ||
+      number.length < 9
+    ) {
+      throw new Error(
+        "Uzupełnij poprawnie formularz rezerwacji."
+      );
+    }
 
-  data.visits.push({
-    id: newId(),
-    name,
-    phone: number,
-    service: service.name,
-    price: service.price,
-    date,
-    time,
-    employee,
-    status: "Aktywna"
-  });
+    await api("book", {
+      service_id: service.id,
+      employee_id: employeeId,
+      date: date,
+      time: time,
+      name: name,
+      phone: number
+    });
 
-  save();
+    $("lookup").value = number;
+    lookupPhone = number;
 
-  $("lookup").value = $("phone").value;
-  $("bookingForm").reset();
-  $("date").value = today();
+    $("bookingForm").reset();
+    $("date").value = today();
 
-  renderEmployeeSelects();
-  renderMyVisits();
-  renderPanels();
+    await refreshAll();
 
-  notify("Wizyta została potwierdzona!");
+    notify(
+      "Wizyta została zapisana w bazie MySQL!"
+    );
 
-  $("moje-wizyty").scrollIntoView({
-    behavior: "smooth"
+    $("moje-wizyty").scrollIntoView({
+      behavior: "smooth"
+    });
   });
 });
 
-/* MOJE WIZYTY */
+// WYSZUKIWANIE WIZYT KLIENTA
 
-function renderMyVisits() {
+async function findVisits(showError = true) {
   const number = phone($("lookup").value);
 
   if (number.length < 9) {
-    $("myVisits").textContent = "Wpisz poprawny numer telefonu.";
+    if (showError) {
+      $("myVisits").textContent =
+        "Wpisz poprawny numer telefonu.";
+    }
     return;
   }
 
-  const visits = data.visits.filter(v => v.phone === number);
+  lookupPhone = number;
 
-  $("myVisits").innerHTML = visits.length
-    ? visits.map(v => `
-      <div class="visit">
-        <div>
-          <strong>${safe(v.service)}</strong>
-          <p>
-            ${safe(v.date)} · ${safe(v.time)} ·
-            ${safe(v.employee)} · ${money(v.price)}
-          </p>
-          <span class="pill">${safe(v.status)}</span>
+  const result = await api(
+    "my_visits&phone=" + encodeURIComponent(number)
+  );
+
+  myVisits = (result.visits || []).map(
+    normaliseVisit
+  );
+
+  $("myVisits").innerHTML = myVisits.length
+    ? myVisits.map(v => `
+        <div class="visit">
+          <div>
+            <strong>${safe(v.service)}</strong>
+
+            <p>
+              ${safe(v.date)} ·
+              ${safe(v.time)} ·
+              ${safe(v.employee)} ·
+              ${money(v.price)}
+            </p>
+
+            <span class="pill">
+              ${safe(v.status)}
+            </span>
+          </div>
+
+          ${
+            v.status === "Aktywna"
+              ? `
+                <button
+                  class="outline"
+                  data-cancel="${v.id}"
+                  type="button"
+                >
+                  Anuluj
+                </button>
+              `
+              : ""
+          }
         </div>
-        ${v.status === "Aktywna" ? `
-          <button class="outline" data-cancel="${v.id}">
-            Anuluj
-          </button>
-        ` : ""}
-      </div>
-    `).join("")
+      `).join("")
     : "Brak wizyt dla tego numeru.";
 }
 
-function cancelVisit(id) {
-  const visit = data.visits.find(v => v.id === id);
-
-  if (!visit || visit.status !== "Aktywna") return;
-
-  if (!confirm("Czy na pewno anulować wizytę?")) return;
-
-  visit.status = "Anulowana";
-  save();
-
-  renderMyVisits();
-  refreshTimes();
-  renderPanels();
-
-  notify("Wizyta została anulowana.");
-}
-
-$("myVisits").addEventListener("click", e => {
-  const btn = e.target.closest("[data-cancel]");
-  if (btn) cancelVisit(Number(btn.dataset.cancel));
+$("findVisits").addEventListener("click", () => {
+  task(() => findVisits());
 });
 
-$("findVisits").addEventListener("click", renderMyVisits);
+$("lookup").addEventListener("keydown", e => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    task(() => findVisits());
+  }
+});
 
-/* LOGOWANIE */
+// ANULOWANIE WIZYTY KLIENTA
+
+$("myVisits").addEventListener("click", e => {
+  const button = e.target.closest("[data-cancel]");
+
+  if (!button) return;
+
+  if (!confirm("Anulować tę wizytę?")) return;
+
+  task(async () => {
+    await api("cancel", {
+      id: Number(button.dataset.cancel),
+      phone: lookupPhone
+    });
+
+    await refreshAll();
+
+    notify("Wizyta została anulowana.");
+  });
+});
+
+// LOGOWANIE ADMINISTRATORA I PRACOWNIKA
 
 function openLogin() {
   $("loginError").hidden = true;
+  $("loginError").textContent = "";
+
   $("loginModal").hidden = false;
+
   $("username").focus();
 }
 
@@ -840,87 +1188,156 @@ function closeLogin() {
   $("loginModal").hidden = true;
 }
 
-function showPanel() {
-  $("staffPanel").hidden = role !== "staff";
+function showPanel(scroll = false) {
+  $("staffPanel").hidden = role !== "pracownik";
   $("adminPanel").hidden = role !== "admin";
 
   renderPanels();
 
-  if (role === "staff") {
-    $("staffPanel").scrollIntoView({ behavior: "smooth" });
-  }
+  if (scroll && role) {
+    const panelId = role === "admin"
+      ? "adminPanel"
+      : "staffPanel";
 
-  if (role === "admin") {
-    $("adminPanel").scrollIntoView({ behavior: "smooth" });
+    $(panelId).scrollIntoView({
+      behavior: "smooth"
+    });
   }
 }
 
 $("openLogin").addEventListener("click", openLogin);
 $("closeLogin").addEventListener("click", closeLogin);
 
-$("togglePassword").addEventListener("click", () => {
-  const input = $("password");
+// POKAZYWANIE HASŁA
 
-  input.type = input.type === "password" ? "text" : "password";
+$("togglePassword").addEventListener("click", () => {
+  $("password").type =
+    $("password").type === "password"
+      ? "text"
+      : "password";
 });
 
+// ZAMYKANIE OKNA LOGOWANIA
+
 $("loginModal").addEventListener("click", e => {
-  if (e.target === $("loginModal")) closeLogin();
+  if (e.target === $("loginModal")) {
+    closeLogin();
+  }
 });
 
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") closeLogin();
+  if (e.key === "Escape") {
+    closeLogin();
+  }
 });
 
-$("loginForm").addEventListener("submit", e => {
+// WYSŁANIE LOGINU I HASŁA DO PHP
+
+$("loginForm").addEventListener("submit", async e => {
   e.preventDefault();
 
   const login = $("username").value.trim();
   const password = $("password").value;
 
-  if (login === "admin" && password === "Admin2026!") {
-    role = "admin";
-  } else if (
-    login === "pracownik" &&
-    password === "Studio2026!"
-  ) {
-    role = "staff";
-  } else {
+  const submitButton = $("loginForm").querySelector(
+    'button[type="submit"]'
+  );
+
+  $("loginError").hidden = true;
+
+  if (!login || !password) {
+    $("loginError").textContent =
+      "Wpisz login i hasło.";
+
     $("loginError").hidden = false;
     return;
   }
 
-  sessionStorage.setItem("studio_forma_role", role);
+  submitButton.disabled = true;
+  submitButton.textContent = "Logowanie...";
 
-  $("password").value = "";
-  $("loginError").hidden = true;
+  try {
+    const result = await api("login", {
+      login: login,
+      password: password
+    });
 
-  closeLogin();
-  showPanel();
+    if (
+      result.role !== "admin" &&
+      result.role !== "pracownik"
+    ) {
+      throw new Error(
+        "Serwer nie rozpoznał rodzaju konta."
+      );
+    }
 
-  notify("Zalogowano pomyślnie!");
+    role = result.role;
+
+    $("password").value = "";
+
+    closeLogin();
+
+    showPanel(true);
+
+    try {
+      await loadVisits();
+    } catch (error) {
+      console.error(error);
+
+      notify(
+        "Zalogowano, ale nie udało się pobrać rezerwacji: " +
+        error.message
+      );
+      return;
+    }
+
+    notify("Zalogowano pomyślnie!");
+
+  } catch (error) {
+    console.error("Błąd logowania:", error);
+
+    $("loginError").textContent = error.message;
+    $("loginError").hidden = false;
+
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "🔐 Zaloguj się";
+  }
 });
 
-function logout() {
+// WYLOGOWANIE
+
+async function logout() {
+  await api("logout", {});
+
   role = "";
-  sessionStorage.removeItem("studio_forma_role");
+  visits = [];
 
-  $("staffPanel").hidden = true;
-  $("adminPanel").hidden = true;
+  showPanel();
+  refreshTimes();
 
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
   notify("Wylogowano.");
 }
 
-$("logoutStaff").addEventListener("click", logout);
-$("logoutAdmin").addEventListener("click", logout);
+$("logoutStaff").addEventListener("click", () => {
+  task(logout);
+});
 
-/* PANEL PRACOWNIKA */
+$("logoutAdmin").addEventListener("click", () => {
+  task(logout);
+});
+
+// PANEL PRACOWNIKA
 
 function renderStaff() {
-  if (role !== "staff") return;
+  if (role !== "pracownik") return;
 
-  const active = data.visits.filter(
+  const active = visits.filter(
     v => v.status === "Aktywna"
   );
 
@@ -933,161 +1350,258 @@ function renderStaff() {
     active.filter(v => v.date === today()).length;
 
   $("countCancelled").textContent =
-    data.visits.filter(v => v.status === "Anulowana").length;
+    visits.filter(
+      v => v.status === "Anulowana"
+    ).length;
 
   $("totalValue").textContent = money(
-    active.reduce((sum, v) => sum + Number(v.price), 0)
+    active.reduce(
+      (sum, v) => sum + v.price,
+      0
+    )
   );
 
   $("staffVisits").innerHTML = active.length
     ? active.map(v => `
-      <div class="visit">
-        <div>
-          <strong>${safe(v.name)}</strong>
-          <p>${safe(v.service)} · ${safe(v.employee)}</p>
-          <p>
-            ${safe(v.date)} · ${safe(v.time)} ·
-            tel. ${safe(v.phone)}
-          </p>
+        <div class="visit">
+          <div>
+            <strong>${safe(v.name)}</strong>
+
+            <p>
+              ${safe(v.service)} ·
+              ${safe(v.employee)}
+            </p>
+
+            <p>
+              ${safe(v.date)} ·
+              ${safe(v.time)} ·
+              tel. ${safe(v.phone)}
+            </p>
+          </div>
+
+          <span class="pill">
+            Umówiona
+          </span>
         </div>
-        <span class="pill">Umówiona</span>
-      </div>
-    `).join("")
+      `).join("")
     : "Brak aktywnych rezerwacji.";
 
-  $("blockedList").innerHTML = data.blocked.length
-    ? data.blocked.map(b => `
-      <div class="visit">
-        <div>
-          <strong>${safe(b.employee)}</strong>
-          <p>${safe(b.date)} · ${safe(b.time)}</p>
+  $("blockedList").innerHTML = blocked.length
+    ? blocked.map(b => `
+        <div class="visit">
+          <div>
+            <strong>${safe(b.employee)}</strong>
+
+            <p>
+              ${safe(b.date)} ·
+              ${safe(b.time)}
+            </p>
+          </div>
+
+          <button
+            class="outline"
+            data-unblock="${b.id}"
+            type="button"
+          >
+            Odblokuj
+          </button>
         </div>
-        <span class="pill">Zablokowany</span>
-      </div>
-    `).join("")
+      `).join("")
     : "Brak zablokowanych terminów.";
 }
 
+// BLOKOWANIE TERMINÓW
+
 $("toggleBlock").addEventListener("click", () => {
-  if (role !== "staff") return;
-
-  const date = $("blockDate").value;
-  const time = $("blockTime").value;
-  const employee = $("blockEmployee").value;
-
-  if (
-    !employee ||
-    !date ||
-    !time ||
-    new Date(date + "T" + time + ":00") <= new Date()
-  ) {
-    notify("Wybierz przyszły termin.");
-    return;
-  }
-
-  const index = data.blocked.findIndex(b =>
-    b.date === date &&
-    b.time === time &&
-    b.employee === employee
-  );
-
-  if (index >= 0) {
-    data.blocked.splice(index, 1);
-    notify("Termin odblokowany.");
-  } else {
-    if (slotTaken(date, time, employee)) {
-      notify("Na ten termin jest już rezerwacja.");
-      return;
+  task(async () => {
+    if (
+      role !== "pracownik" &&
+      role !== "admin"
+    ) {
+      throw new Error(
+        "Zaloguj się jako pracownik."
+      );
     }
 
-    data.blocked.push({ date, time, employee });
-    notify("Termin zablokowany.");
-  }
+    const employeeId = Number(
+      $("blockEmployee").value
+    );
 
-  save();
-  refreshTimes();
-  renderStaff();
+    const date = $("blockDate").value;
+    const time = $("blockTime").value;
+
+    if (!employeeId || !date || !time) {
+      throw new Error(
+        "Wybierz pracownika, datę i godzinę."
+      );
+    }
+
+    const existing = blocked.find(b =>
+      b.employeeId === employeeId &&
+      b.date === date &&
+      b.time === time
+    );
+
+    if (existing) {
+      await api("unblock", {
+        id: existing.id
+      });
+
+      notify("Termin odblokowany.");
+    } else {
+      await api("block", {
+        employee_id: employeeId,
+        date: date,
+        time: time
+      });
+
+      notify("Termin zablokowany.");
+    }
+
+    await refreshAll();
+  });
 });
 
-/* PANEL ADMINISTRATORA */
+// ODBLOKOWANIE TERMINU
+
+$("blockedList").addEventListener("click", e => {
+  const button = e.target.closest("[data-unblock]");
+
+  if (!button) return;
+
+  task(async () => {
+    await api("unblock", {
+      id: Number(button.dataset.unblock)
+    });
+
+    await refreshAll();
+
+    notify("Termin odblokowany.");
+  });
+});
+
+// PANEL ADMINISTRATORA
 
 function renderAdmin() {
   if (role !== "admin") return;
 
-  const active = data.visits.filter(
+  const active = visits.filter(
     v => v.status === "Aktywna"
   );
 
-  $("adminEmployeesCount").textContent = data.employees.length;
-  $("adminServicesCount").textContent = data.services.length;
-  $("adminVisitsCount").textContent = active.length;
+  $("adminEmployeesCount").textContent =
+    employees.length;
+
+  $("adminServicesCount").textContent =
+    services.length;
+
+  $("adminVisitsCount").textContent =
+    active.length;
 
   $("adminRevenue").textContent = money(
-    active.reduce((sum, v) => sum + Number(v.price), 0)
+    active.reduce(
+      (sum, v) => sum + v.price,
+      0
+    )
   );
 
-  $("adminEmployeeList").innerHTML = data.employees.map(
-    (name, index) => `
-      <div class="manage-item">
-        <strong>${safe(name)}</strong>
-        <button class="outline danger"
-                data-remove-employee="${index}">
-          Usuń
-        </button>
-      </div>
-    `
-  ).join("");
+  // LISTA PRACOWNIKÓW
 
-  $("adminServiceList").innerHTML = data.services.map(s => `
+  $("adminEmployeeList").innerHTML = employees.map(e => `
+    <div class="manage-item">
+      <strong>${safe(e.name)}</strong>
+
+      <button
+        class="outline danger"
+        data-remove-employee="${e.id}"
+        type="button"
+      >
+        Usuń
+      </button>
+    </div>
+  `).join("");
+
+  // LISTA USŁUG
+
+  $("adminServiceList").innerHTML = services.map(s => `
     <div class="manage-item service-manage">
       <div>
         <strong>${safe(s.name)}</strong>
-        <small>${safe(s.duration)} min</small>
+        <small>${s.duration} min</small>
       </div>
 
       <div class="manage-actions">
         <label>
           Cena (zł)
-          <input type="number" min="1" max="10000"
-                 value="${Number(s.price)}"
-                 data-price="${s.id}">
+
+          <input
+            type="number"
+            min="1"
+            max="10000"
+            value="${s.price}"
+            data-price="${s.id}"
+          >
         </label>
 
-        <button class="outline" data-save-price="${s.id}">
+        <button
+          class="outline"
+          data-save-price="${s.id}"
+          type="button"
+        >
           Zapisz cenę
         </button>
 
-        <button class="outline danger"
-                data-remove-service="${s.id}">
+        <button
+          class="outline danger"
+          data-remove-service="${s.id}"
+          type="button"
+        >
           Usuń
         </button>
       </div>
     </div>
   `).join("");
 
-  $("adminVisits").innerHTML = data.visits.length
-    ? data.visits.map(v => `
-      <div class="visit">
-        <div>
-          <strong>${safe(v.name)}</strong>
-          <p>
-            ${safe(v.service)} · ${safe(v.employee)} ·
-            ${money(v.price)}
-          </p>
-          <p>
-            ${safe(v.date)} · ${safe(v.time)} ·
-            tel. ${safe(v.phone)}
-          </p>
-          <span class="pill">${safe(v.status)}</span>
-        </div>
+  // WSZYSTKIE REZERWACJE
 
-        ${v.status === "Aktywna" ? `
-          <button class="outline" data-admin-cancel="${v.id}">
-            Anuluj wizytę
-          </button>
-        ` : ""}
-      </div>
-    `).join("")
+  $("adminVisits").innerHTML = visits.length
+    ? visits.map(v => `
+        <div class="visit">
+          <div>
+            <strong>${safe(v.name)}</strong>
+
+            <p>
+              ${safe(v.service)} ·
+              ${safe(v.employee)} ·
+              ${money(v.price)}
+            </p>
+
+            <p>
+              ${safe(v.date)} ·
+              ${safe(v.time)} ·
+              tel. ${safe(v.phone)}
+            </p>
+
+            <span class="pill">
+              ${safe(v.status)}
+            </span>
+          </div>
+
+          ${
+            v.status === "Aktywna"
+              ? `
+                <button
+                  class="outline"
+                  data-admin-cancel="${v.id}"
+                  type="button"
+                >
+                  Anuluj wizytę
+                </button>
+              `
+              : ""
+          }
+        </div>
+      `).join("")
     : "Brak rezerwacji.";
 }
 
@@ -1096,184 +1610,210 @@ function renderPanels() {
   renderAdmin();
 }
 
-/* DODAWANIE PRACOWNIKA */
+// DODAWANIE PRACOWNIKA DO MYSQL
 
 $("addEmployeeForm").addEventListener("submit", e => {
   e.preventDefault();
-  if (role !== "admin") return;
 
-  const name = $("newEmployee").value.trim();
+  task(async () => {
+    const name = $("newEmployee").value.trim();
 
-  if (name.length < 2) {
-    notify("Podaj poprawne imię.");
-    return;
-  }
+    if (!name) {
+      throw new Error(
+        "Wpisz imię pracownika."
+      );
+    }
 
-  if (data.employees.some(
-    x => x.toLowerCase() === name.toLowerCase()
-  )) {
-    notify("Ten pracownik już istnieje.");
-    return;
-  }
+    await api("add_employee", {
+      name: name
+    });
 
-  data.employees.push(name);
-  save();
+    $("addEmployeeForm").reset();
 
-  $("addEmployeeForm").reset();
-  renderEmployeeSelects();
-  renderAdmin();
+    await refreshAll();
 
-  notify("Dodano pracownika.");
+    notify("Dodano pracownika do MySQL.");
+  });
 });
 
-/* USUWANIE PRACOWNIKA */
+// USUWANIE PRACOWNIKA
 
 $("adminEmployeeList").addEventListener("click", e => {
-  if (role !== "admin") return;
+  const button = e.target.closest(
+    "[data-remove-employee]"
+  );
 
-  const btn = e.target.closest("[data-remove-employee]");
-  if (!btn) return;
+  if (!button) return;
 
-  const index = Number(btn.dataset.removeEmployee);
-  const name = data.employees[index];
+  const employee = employees.find(
+    x => x.id === Number(button.dataset.removeEmployee)
+  );
 
-  if (!name || !confirm("Usunąć pracownika " + name + "?")) {
+  if (!employee) return;
+
+  if (!confirm(
+    "Usunąć pracownika " + employee.name + "?"
+  )) {
     return;
   }
 
-  data.employees.splice(index, 1);
+  task(async () => {
+    await api("remove_employee", {
+      id: employee.id
+    });
 
-  data.blocked = data.blocked.filter(
-    b => b.employee !== name
-  );
+    await refreshAll();
 
-  save();
-  renderEmployeeSelects();
-  renderAdmin();
-
-  notify("Usunięto pracownika.");
+    notify(
+      "Pracownik został dezaktywowany w MySQL."
+    );
+  });
 });
 
-/* DODAWANIE USŁUGI */
+// DODAWANIE USŁUGI DO MYSQL
 
 $("addServiceForm").addEventListener("submit", e => {
   e.preventDefault();
-  if (role !== "admin") return;
 
-  const name = $("newServiceName").value.trim();
-  const price = Number($("newServicePrice").value);
-  const duration = Number($("newServiceDuration").value);
-  const desc = $("newServiceDesc").value.trim();
-
-  if (
-    name.length < 2 ||
-    !Number.isFinite(price) ||
-    price < 1 ||
-    !Number.isFinite(duration) ||
-    duration < 15
-  ) {
-    notify("Sprawdź dane usługi.");
-    return;
-  }
-
-  data.services.push({
-    id: newId(),
-    name,
-    price,
-    duration,
-    desc: desc || "Profesjonalna usługa fryzjerska.",
-    image: "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=750&q=85"
-  });
-
-  save();
-  $("addServiceForm").reset();
-  $("newServiceDuration").value = 60;
-
-  renderServices();
-  renderAdmin();
-
-  notify("Dodano nową usługę.");
-});
-
-/* ZMIANA CEN I USUWANIE USŁUG */
-
-$("adminServiceList").addEventListener("click", e => {
-  if (role !== "admin") return;
-
-  const saveBtn = e.target.closest("[data-save-price]");
-
-  if (saveBtn) {
-    const id = Number(saveBtn.dataset.savePrice);
-    const service = data.services.find(s => s.id === id);
-    const input = document.querySelector(
-      `[data-price="${id}"]`
+  task(async () => {
+    const name = $("newServiceName").value.trim();
+    const price = Number($("newServicePrice").value);
+    const duration = Number(
+      $("newServiceDuration").value
     );
 
-    if (!service || !input) return;
-
-    const price = Number(input.value);
-
-    if (!Number.isFinite(price) || price < 1) {
-      notify("Podaj poprawną cenę.");
-      return;
+    if (!name || price <= 0 || duration < 15) {
+      throw new Error(
+        "Wpisz poprawną nazwę, cenę i czas usługi."
+      );
     }
 
-    service.price = price;
-    save();
+    await api("add_service", {
+      name: name,
+      price: price,
+      duration: duration,
+      description: $("newServiceDesc").value.trim()
+    });
 
-    renderServices();
-    renderAdmin();
+    $("addServiceForm").reset();
+    $("newServiceDuration").value = 60;
 
-    notify("Cena została zmieniona.");
-    return;
+    await refreshAll();
+
+    notify("Dodano usługę do MySQL.");
+  });
+});
+
+// ZMIANA CENY I USUWANIE USŁUG
+
+$("adminServiceList").addEventListener("click", e => {
+  const save = e.target.closest("[data-save-price]");
+
+  const remove = e.target.closest(
+    "[data-remove-service]"
+  );
+
+  if (save) {
+    const id = Number(save.dataset.savePrice);
+
+    const input = document.querySelector(
+      '[data-price="' + id + '"]'
+    );
+
+    task(async () => {
+      const price = Number(input.value);
+
+      if (price <= 0) {
+        throw new Error(
+          "Cena musi być większa od zera."
+        );
+      }
+
+      await api("update_price", {
+        id: id,
+        price: price
+      });
+
+      await refreshAll();
+
+      notify("Zapisano cenę w MySQL.");
+    });
   }
 
-  const removeBtn = e.target.closest("[data-remove-service]");
+  if (remove) {
+    const id = Number(remove.dataset.removeService);
 
-  if (removeBtn) {
-    const id = Number(removeBtn.dataset.removeService);
-    const service = data.services.find(s => s.id === id);
+    const service = services.find(
+      s => s.id === id
+    );
 
     if (!service) return;
 
-    if (!confirm("Usunąć usługę " + service.name + "?")) {
+    if (!confirm(
+      "Usunąć usługę " + service.name + "?"
+    )) {
       return;
     }
 
-    data.services = data.services.filter(s => s.id !== id);
+    task(async () => {
+      await api("remove_service", {
+        id: id
+      });
 
-    save();
-    renderServices();
-    renderAdmin();
+      await refreshAll();
 
-    notify("Usługa została usunięta.");
+      notify(
+        "Usługa została dezaktywowana w MySQL."
+      );
+    });
   }
 });
 
-/* ANULOWANIE WIZYTY PRZEZ ADMINA */
+// ANULOWANIE WIZYTY PRZEZ ADMINISTRATORA
 
 $("adminVisits").addEventListener("click", e => {
-  if (role !== "admin") return;
+  const button = e.target.closest(
+    "[data-admin-cancel]"
+  );
 
-  const btn = e.target.closest("[data-admin-cancel]");
+  if (!button) return;
 
-  if (btn) {
-    cancelVisit(Number(btn.dataset.adminCancel));
-  }
+  if (!confirm("Anulować wizytę?")) return;
+
+  task(async () => {
+    await api("cancel", {
+      id: Number(button.dataset.adminCancel)
+    });
+
+    await refreshAll();
+
+    notify("Anulowano wizytę.");
+  });
 });
 
-/* START STRONY */
+// OBSŁUGA FORMULARZY
 
-$("findVisits").addEventListener("click", renderMyVisits);
+$("date").addEventListener(
+  "change",
+  refreshTimes
+);
 
-$("lookup").addEventListener("keydown", e => {
-  if (e.key === "Enter") renderMyVisits();
-});
+$("employee").addEventListener(
+  "change",
+  refreshTimes
+);
 
-$("date").addEventListener("change", refreshTimes);
-$("employee").addEventListener("change", refreshTimes);
-$("service").addEventListener("change", updateSummary);
-$("time").addEventListener("change", updateSummary);
+$("service").addEventListener(
+  "change",
+  refreshTimes
+);
+
+$("time").addEventListener(
+  "change",
+  updateSummary
+);
+
+// DATY
 
 $("date").min = today();
 $("date").value = today();
@@ -1281,17 +1821,37 @@ $("date").value = today();
 $("blockDate").min = today();
 $("blockDate").value = today();
 
-$("blockTime").innerHTML = hours.map(
-  h => `<option value="${h}">${h}</option>`
-).join("");
+// GODZINY BLOKOWANIA
 
-renderServices();
-renderEmployeeSelects();
+$("blockTime").innerHTML = hours.map(time => `
+  <option value="${time}">
+    ${time}
+  </option>
+`).join("");
 
-$("staffPanel").hidden = role !== "staff";
-$("adminPanel").hidden = role !== "admin";
+// URUCHOMIENIE STRONY
 
-renderPanels();
+(async function start() {
+  try {
+    const session = await api("session");
+
+    role = session.role || "";
+
+    await refreshAll();
+
+    showPanel();
+
+  } catch (error) {
+    console.error(
+      "Błąd uruchamiania strony:",
+      error
+    );
+
+    notify(
+      "Błąd połączenia: " + error.message
+    );
+  }
+})();
 
 </script>
 

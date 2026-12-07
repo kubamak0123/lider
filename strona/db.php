@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 $host = '127.0.0.1';
-$dbname = 'projekt';
+$dbname = 'studio_forma';
 $user = 'root';
 $password = '';
 
@@ -17,7 +17,16 @@ try {
             PDO::ATTR_EMULATE_PREPARES => false
         ]
     );
+
 } catch (PDOException $e) {
+    error_log('Błąd połączenia MySQL: ' . $e->getMessage());
+
     http_response_code(500);
-    exit('Nie można połączyć się z bazą danych.');
+    header('Content-Type: application/json; charset=utf-8');
+
+    echo json_encode([
+        'error' => 'Nie można połączyć się z bazą danych studio_forma.'
+    ], JSON_UNESCAPED_UNICODE);
+
+    exit;
 }
